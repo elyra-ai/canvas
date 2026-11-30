@@ -17,20 +17,21 @@
 describe("Test of text styling and word wrapping", function() {
 	before(() => {
 		cy.visit("/");
-		cy.openPropertyDefinition("readonly_paramDef.json");
+		cy.openPropertyDefinition("readOnly_paramDef.json");
 	});
 
 	it("Test of readonly text value and CSS style", function() {
 		cy.verifyReadOnlyTextValue("readonly_text",
 			"The more I study, the more insatiable do I feel my genius for it to be. 'Ada Lovelace'");
 		cy.verifyReadOnlyTextCSS("readonly_text", "overflow-wrap", "break-word");
+		cy.verifyReadOnlyTextCSS("readonly_text", "white-space", "pre-wrap");
 	});
 });
 
 describe("Test of ellipsis activation for a long readonly text", function() {
 	before(() => {
 		cy.visit("/");
-		cy.openPropertyDefinition("structuretable_paramDef.json");
+		cy.openPropertyDefinition("structureTable_paramDef.json");
 	});
 
 	it("Test of ellipsis activation for a long readonly text", function() {

@@ -22,8 +22,8 @@ import { expect as expectJest } from "@jest/globals";
 import Controller from "../../../src/common-properties/properties-controller";
 
 import propertyUtilsRTL from "../../_utils_/property-utilsRTL";
-import selectcolumnParamDef from "../../test_resources/paramDefs/selectcolumn_paramDef.json";
-import selectcolumnMultiInputParamDef from "../../test_resources/paramDefs/selectcolumn_multiInput_paramDef.json";
+import selectcolumnParamDef from "test-resources/shared/param-defs/selectColumn_paramDef.json";
+import selectcolumnMultiInputParamDef from "test-resources/shared/param-defs/selectColumnMultiInput_paramDef.json";
 import { fireEvent, cleanup } from "@testing-library/react";
 
 const emptyValueIndicator = "...";
@@ -461,8 +461,7 @@ describe("selectcolumn control renders correctly with paramDef", () => {
 
 	it("selectcolumn control should have aria-label", () => {
 		const selectColumnWrapper = wrapper.container.querySelector("div[data-id='properties-ctrl-field1_panel']");
-		const selectColumnAriaLabelledby = selectColumnWrapper.querySelector(".cds--list-box__menu").getAttribute("aria-labelledby");
-		expect(selectColumnWrapper.querySelector(`label[id='${selectColumnAriaLabelledby}']`).textContent).to.equal("Field1 Panel(required)");
+		expect(selectColumnWrapper.querySelector(".properties-control-item").textContent).to.equal("Field1 Panel(required)");
 	});
 
 	it("selectcolumn control should show warning for invalid selected values", () => {

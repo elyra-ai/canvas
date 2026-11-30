@@ -80,11 +80,13 @@ class ImageAction extends React.Component {
 	render() {
 
 		const disabled = this.props.state === STATES.DISABLED;
+		const hasIconOnly = Boolean(this.props.action.description?.text);
 		const customClassName = this.props.action.className ? this.props.action.className : "";
 		const className = classNames("properties-action-image", { "left": this.props.action.image.placement === "left" },
 			{ "right": this.props.action.image.placement === "right" }, { "hide": this.props.state === STATES.HIDDEN },
 			{ "disabled": disabled }, customClassName);
 
+		const iconDescription = this.props.action?.description?.text || this.props.action?.label?.text;
 		const image = (
 			<Button
 				data-id={this.props.action.name}
@@ -92,12 +94,16 @@ class ImageAction extends React.Component {
 				className="properties-action-image-button"
 				onClick={this.applyAction}
 				kind="ghost"
-				iconDescription={this.props.action?.description?.text} // Text to appear in Tooltip
+				iconDescription={iconDescription} // Text to appear in Tooltip
 				style={this.imageStyle}
 				disabled={disabled}
 				// Ensures the button is treated as icon-only when a description is present,
 				// preventing an empty tooltip from appearing.
-				hasIconOnly={Boolean(this.props.action.description?.text)}
+				hasIconOnly={hasIconOnly}
+				// Position the tooltip with floating-ui so it flips/shifts to stay fully visible
+				// instead of being clipped by containers with overflow hidden.
+				// Only valid for icon-only buttons; otherwise it leaks onto the DOM <button>.
+				{...(hasIconOnly ? { autoAlign: true } : {})}
 			/>
 		);
 

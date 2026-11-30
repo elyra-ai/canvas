@@ -18,10 +18,10 @@ import React from "react";
 import CommonProperties from "./../../../src/common-properties/common-properties.jsx";
 import { expect } from "chai";
 import { fireEvent, within, cleanup } from "@testing-library/react";
-import TAB_PARAM_DEF from "../../test_resources/paramDefs/tab_paramDef.json";
-import PARAMS_ONLY_DEF from "../../test_resources/paramDefs/paramsOnly_paramDef.json";
-import CODE_PARAM_DEF from "../../test_resources/paramDefs/code_paramDef.json";
-import DATEFIELD_PARAM_DEF from "../../test_resources/paramDefs/datefield_paramDef.json";
+import TAB_PARAM_DEF from "test-resources/shared/param-defs/tab_paramDef.json";
+import PARAMS_ONLY_DEF from "test-resources/shared/param-defs/paramsOnly_paramDef.json";
+import CODE_PARAM_DEF from "test-resources/shared/param-defs/code_paramDef.json";
+import DATEFIELD_PARAM_DEF from "test-resources/shared/param-defs/dateField_paramDef.json";
 
 describe("tabs and subtabs should be rendered correctly", () => {
 	let wrapper;
@@ -196,5 +196,47 @@ describe("Right flyout category views", () => {
 		// Verify properties title has bottom border
 		const titleEditor = container.querySelector(".properties-title-editor");
 		expect(titleEditor.className.includes("properties-title-right-flyout-tabs-view")).to.equal(false);
+	});
+});
+
+describe("Category titles use panelTitleHandler", () => {
+	afterEach(() => {
+		cleanup();
+	});
+
+	const panelTitleHandler = ({ panelId, label }) => {
+		if (panelId === "datefield-values") {
+			return <span className="test-custom-category-title">Custom {label}</span>;
+		}
+		return null;
+	};
+
+	it("should use panelTitleHandler for category titles when categoryView=tabs", () => {
+		const renderedObject = propertyUtilsRTL.flyoutEditorForm(
+			DATEFIELD_PARAM_DEF,
+			{ containerType: "Custom", rightFlyout: true, categoryView: "tabs" },
+			{ panelTitleHandler }
+		);
+		const { container } = renderedObject.wrapper;
+		const editorForm = container.getElementsByClassName("properties-editor-form")[0];
+		const tabs = within(editorForm).getAllByRole("tab");
+		expect(tabs).to.have.length(3);
+		expect(tabs[0].querySelector(".test-custom-category-title").textContent).to.equal("Custom Values");
+		// Categories where the handler returns null keep their default text
+		expect(tabs[1].textContent).to.equal("Conditions");
+		expect(tabs[2].textContent).to.equal("Table");
+	});
+
+	it("should use panelTitleHandler for category titles when categoryView=accordions", () => {
+		const renderedObject = propertyUtilsRTL.flyoutEditorForm(
+			DATEFIELD_PARAM_DEF,
+			{ containerType: "Custom", rightFlyout: true, categoryView: "accordions" },
+			{ panelTitleHandler }
+		);
+		const { container } = renderedObject.wrapper;
+		const editorForm = container.getElementsByClassName("properties-editor-form")[0];
+		const customTitles = editorForm.getElementsByClassName("test-custom-category-title");
+		expect(customTitles).to.have.length(1);
+		expect(customTitles[0].textContent).to.equal("Custom Values");
 	});
 });

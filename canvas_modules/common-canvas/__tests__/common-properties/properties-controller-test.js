@@ -21,19 +21,19 @@ import { merge } from "lodash";
 import propertyUtilsRTL from "../_utils_/property-utilsRTL";
 import Controller from "../../src/common-properties/properties-controller";
 import Form from "../../src/common-properties/form/Form";
-import conditionForm from "../test_resources/json/conditions-summary-form.json";
-import datasetMetadata from "../test_resources/json/datasetMetadata.json";
-import structureListEditorParamDef from "../test_resources/paramDefs/structurelisteditor_paramDef.json";
-import structureTableParamDef from "../test_resources/paramDefs/structuretable_paramDef.json";
-import checkboxsetParamDef from "../test_resources/paramDefs/checkboxset_paramDef.json";
-import tabParamDef from "../test_resources/paramDefs/tab_paramDef.json";
-import checkboxParamDef from "../test_resources/paramDefs/checkbox_paramDef.json";
-import actionParamDef from "../test_resources/paramDefs/action_paramDef.json";
-import numberfieldParamDef from "../test_resources/paramDefs/numberfield_paramDef.json";
-import oneofselectParamDef from "../test_resources/paramDefs/oneofselect_paramDef.json";
-import structuretablePropertyValues from "../test_resources/json/structuretable_propertyValues.json";
-import ExpressionInfo from "../test_resources/json/expression-function-list.json";
-import readonlyTableParamDef from "../test_resources/paramDefs/readonlyTable_paramDef.json";
+import conditionForm from "test-resources/jest/common-properties/conditions-summary-form.json";
+import datasetMetadata from "test-resources/jest/common-properties/datasetMetadata.json";
+import structureListEditorParamDef from "test-resources/shared/param-defs/structureListEditor_paramDef.json";
+import structureTableParamDef from "test-resources/shared/param-defs/structureTable_paramDef.json";
+import checkboxsetParamDef from "test-resources/shared/param-defs/checkboxSet_paramDef.json";
+import tabParamDef from "test-resources/shared/param-defs/tab_paramDef.json";
+import checkboxParamDef from "test-resources/shared/param-defs/checkbox_paramDef.json";
+import actionParamDef from "test-resources/shared/param-defs/action_paramDef.json";
+import numberfieldParamDef from "test-resources/shared/param-defs/numberField_paramDef.json";
+import oneofselectParamDef from "test-resources/shared/param-defs/oneOfSelect_paramDef.json";
+import structuretablePropertyValues from "test-resources/jest/common-properties/structuretable_propertyValues.json";
+import ExpressionInfo from "test-resources/jest/common-properties/expression-function-list.json";
+import readonlyTableParamDef from "test-resources/shared/param-defs/readonlyTable_paramDef.json";
 import testUtils from "../_utils_/property-utilsRTL";
 
 import EqualsOverride from "../_utils_/custom-condition-ops/equals-override";
@@ -2083,7 +2083,7 @@ describe("Properties Controller addRemoveRows", () => {
 
 		const parameters = Object.keys(structureListEditorParamDef.current_parameters);
 		parameters.forEach((parameterName) => {
-			if (parameterName === "inlineEditingTableNoButtons") { // 'add_remove_rows' is set to false in parameterDef
+			if (parameterName === "inlineEditingTableNoButtons" || parameterName === "inlineEditingTableError3") { // 'add_remove_rows' is set to false in parameterDef
 				expect(controller.getAddRemoveRows({ name: parameterName })).to.be.false;
 			} else {
 				expect(controller.getAddRemoveRows({ name: parameterName })).to.be.true;

@@ -24,7 +24,7 @@ import { renderWithIntl } from "../../_utils_/intl-utils";
 import { fireEvent, within } from "@testing-library/react";
 
 import propertyUtilsRTL from "../../_utils_/property-utilsRTL";
-import ACTION_PARAMDEF from "../../test_resources/paramDefs/action_paramDef.json";
+import ACTION_PARAMDEF from "test-resources/shared/param-defs/action_paramDef.json";
 
 let controller = new Controller();
 controller.setTitle("test title");
@@ -349,7 +349,7 @@ describe("title-editor renders correctly", () => {
 		);
 		const { container } = wrapper;
 		expect(container.getElementsByClassName("properties-title-heading")).to.have.length(1);
-		expect(container.getElementsByClassName("properties-title-editor properties-title-with-heading")).to.have.length(1);
+		expect(container.getElementsByClassName("properties-title-with-heading")).to.have.length(1);
 		expect(container.getElementsByClassName("properties-title-heading-label")).to.have.length(1);
 	});
 	it("heading should not render if disabled", () => {

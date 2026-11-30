@@ -61,13 +61,14 @@ import WysiwygCommentsCanvas from "./components/custom-canvases/wysiwyg-comments
 import ReactNodesDraggableCanvas from "./components/custom-canvases/react-nodes-draggable/react-nodes-draggable-canvas.jsx";
 import ReactNodesCarbonCanvas from "./components/custom-canvases/react-nodes-carbon/react-nodes-carbon-canvas";
 import ReactNodesMappingCanvas from "./components/custom-canvases/react-nodes-mapping/react-nodes-mapping-canvas";
+import ExternalCanvas from "./components/custom-canvases/external/external-canvas";
 
 import Breadcrumbs from "./components/breadcrumbs.jsx";
 import Console from "./components/console/console.jsx";
 import SidePanel from "./components/sidepanel/sidepanel.jsx";
 
 import CustomSliderPanel from "./components/custom-panels/CustomSliderPanel";
-import CustomTogglePanel from "./components/custom-panels/CustomTogglePanel";
+import CustomTogglePanel, { CustomTogglePanel2 } from "./components/custom-panels/CustomTogglePanel";
 import CustomButtonPanel from "./components/custom-panels/CustomButtonPanel";
 import CustomDatasetsPanel from "./components/custom-panels/CustomDatasetsPanel";
 import EMMeansPanel from "./components/custom-panels/EMMeansPanel";
@@ -88,19 +89,20 @@ import * as CustomOpSyntaxCheck from "./custom/condition-ops/customSyntaxCheck";
 import * as CustomOpFilterKeys from "./custom/condition-ops/customFilterKeys";
 import * as CustomOpFilterDuplicates from "./custom/condition-ops/customFilterDuplicates";
 import * as CustomRequiredColumn from "./custom/condition-ops/customRequiredColumn";
+import * as CustomTableUniqueValue from "./custom/condition-ops/customTableUniqueValue";
 
 import BlankCanvasImage from "../../assets/images/blank_canvas.svg";
 
 import AppSettingsPanel from "./app-x-settings-panel.jsx";
 
 // Uncomment these and associated code to automatically display a flow and palette.
-// import allTypesCanvas from "../../../harness/test_resources/diagrams/allTypesCanvas.json";
+// import allTypesCanvas from "test-resources/shared/pipeline-flows/allTypesCanvas.json";
 
 import { Add, AddAlt, SubtractAlt, Api_1 as Api, Chat, ChatOff, ColorPalette, Download, Edit, FlowData, GuiManagement,
 	Help, OpenPanelFilledBottom, Play, Scale, Settings, SelectWindow,
 	StopFilledAlt, Subtract, TextScale, TouchInteraction, Notification as NotificationIcon, Save, Launch, Restart } from "@carbon/react/icons";
 
-import { InlineLoading, Checkbox, Button, OverflowMenu, OverflowMenuItem, Toggle } from "@carbon/react";
+import { FeatureFlags, InlineLoading, Checkbox, Button, OverflowMenu, OverflowMenuItem, Toggle } from "@carbon/react";
 
 import {
 	SIDE_PANEL_CANVAS,
@@ -128,12 +130,13 @@ import {
 	EXAMPLE_APP_REACT_NODES_DRAGGABLE,
 	EXAMPLE_APP_REACT_NODES_CARBON,
 	EXAMPLE_APP_REACT_NODES_MAPPING,
+	EXAMPLE_APP_EXTERNAL,
 	CUSTOM,
 	PROPERTIES_FLYOUT,
 	INPUT_PORT,
 	OUTPUT_PORT,
 	NOTIFICATION_MESSAGE_TYPE,
-	PARAMETER_DEFS,
+	PARAM_DEFS,
 	PRIMARY,
 	TOOLBAR_TYPE_DEFAULT,
 	TOOLBAR_TYPE_STANDARD_ACTIONS,
@@ -168,8 +171,8 @@ import {
 	LAYOUT_LIBRARY_DAGRE
 } from "@elyra/canvas/src/common-canvas/constants/canvas-constants.js";
 
-import EXTERNAL_SUB_FLOW_CANVAS_1 from "../../test_resources/diagrams/externalSubFlowCanvas1.json";
-import EXTERNAL_SUB_FLOW_CANVAS_2 from "../../test_resources/diagrams/externalSubFlowCanvas2.json";
+import EXTERNAL_SUB_FLOW_CANVAS_1 from "test-resources/shared/pipeline-flows/externalSubFlowCanvas1.json";
+import EXTERNAL_SUB_FLOW_CANVAS_2 from "test-resources/shared/pipeline-flows/externalSubFlowCanvas2.json";
 
 import FormsService from "./services/FormsService";
 
@@ -338,7 +341,7 @@ class App extends React.Component {
 			selectedHighlightNodeOnNewLinkDrag: false,
 			selectedHighlightUnavailableNodes: false,
 			selectedCreateSupernodeNonContiguous: false,
-			selectedExternalPipelineFlows: true,
+			selectedExternalPipelineFlows: false,
 			selectedEditingActions: true,
 			selectedMoveNodesOnSupernodeResize: true,
 			selectedRaiseNodesToTopOnHover: true,
@@ -377,6 +380,7 @@ class App extends React.Component {
 			showHeadingDesc: false,
 			light: true,
 			lightTheme: false,
+			carbonV12: true,
 			cspEnabled: Boolean(window.__CSP_NONCE__),
 			showRequiredIndicator: true,
 			showAlertsTab: true,
@@ -433,7 +437,18 @@ class App extends React.Component {
 				keepOpen: true
 			},
 			selectedNotificationConfig: true,
-			selectedNotificationConfig2: true
+			selectedNotificationConfig2: true,
+
+			// Fields used to build the notificationBarConfig prop for the first canvas
+			selectedNotificationBar: false,
+			notificationBar: {
+				title: "Flow updated",
+				subtitle: "",
+				kind: "error",
+				actionButtonLabel: "",
+				screenReaderText: "",
+				showCloseButton: true
+			}
 		};
 
 		// There are several functions and variables with the identifiers name and name2. This is needed
@@ -621,11 +636,14 @@ class App extends React.Component {
 	}
 
 	componentDidMount() {
+		this.applyCarbonStylesheet();
 		this.setBreadcrumbsDefinition();
 		const that = this;
-		FormsService.getFiles(PARAMETER_DEFS)
+		FormsService.getFiles(PARAM_DEFS)
 			.then(function(res) {
-				that.availableParamDefs = res;
+				if (Array.isArray(res)) {
+					that.availableParamDefs = res;
+				}
 			});
 	}
 
@@ -739,7 +757,7 @@ class App extends React.Component {
 				propertiesFileChooserVisible: false
 			}, function() {
 				that.log("Submit common properties file", that.state.selectedPropertiesDropdownFile);
-				FormsService.getFileContent(PARAMETER_DEFS, that.state.selectedPropertiesDropdownFile)
+				FormsService.getFileContent(PARAM_DEFS, that.state.selectedPropertiesDropdownFile)
 					.then(function(res) {
 						that.setPropertiesJSON(res);
 					});
@@ -769,13 +787,13 @@ class App extends React.Component {
 			if (foundName) {
 				return {
 					fileName: foundName,
-					type: PARAMETER_DEFS
+					type: PARAM_DEFS
 				};
 			}
 		}
 		return {
-			fileName: "default.json",
-			type: PARAMETER_DEFS
+			fileName: "appDefault_paramDef.json",
+			type: PARAM_DEFS
 		};
 	}
 
@@ -927,10 +945,44 @@ class App extends React.Component {
 	}
 
 	setPropertiesJSON(propertiesJson) {
+		if (this.state.selectedPropertiesDropdownFile === "convertValueDataTypes_paramDef.json") {
+			window.console.warn("Warning: This param def file requires the convertValueDataTypes toggle to be switched on to prevent errors ");
+		}
+
 		this.setState({ propertiesJson: propertiesJson }, () => {
 			this.openPropertiesEditorDialog();
 		});
 		this.log("Properties set");
+	}
+
+	// Returns the notificationBarConfig for the first canvas or null if the
+	// notification bar is not enabled in the side panel.
+	getNotificationBarConfig() {
+		if (!this.state.selectedNotificationBar) {
+			return null;
+		}
+		const bar = this.state.notificationBar;
+		const config = {
+			title: bar.title,
+			kind: bar.kind
+		};
+		if (bar.subtitle) {
+			config.subtitle = bar.subtitle;
+		}
+		if (bar.actionButtonLabel) {
+			config.actionButtonLabel = bar.actionButtonLabel;
+			config.onActionButtonClick = () => this.log("Notification bar action button clicked");
+		}
+		if (bar.showCloseButton) {
+			config.onCloseButtonClick = () => {
+				this.setState({ selectedNotificationBar: false });
+				this.log("Notification bar closed");
+			};
+		}
+		if (bar.screenReaderText) {
+			config.screenReaderText = bar.screenReaderText;
+		}
+		return config;
 	}
 
 	// Called by canvas sidepanel to set state variables
@@ -2255,12 +2307,12 @@ class App extends React.Component {
 				}}
 				propertiesInfo={this.state.propertiesInfo}
 				propertiesConfig={propertiesConfig}
-				customPanels={[CustomSliderPanel, CustomTogglePanel,
+				customPanels={[CustomSliderPanel, CustomTogglePanel, CustomTogglePanel2,
 					CustomButtonPanel, CustomDatasetsPanel, EMMeansPanel, FixedEffectsPanel,
 					RandomEffectsPanel, CustomSubjectsPanel]}
 				callbacks={callbacks}
 				customControls={[CustomToggleControl, CustomTableControl, CustomFlexibleTableControl, CustomEmmeansDroplist]}
-				customConditionOps={[CustomOpMax, CustomNonEmptyListLessThan, CustomOpSyntaxCheck, CustomOpFilterKeys, CustomOpFilterDuplicates, CustomRequiredColumn]}
+				customConditionOps={[CustomOpMax, CustomNonEmptyListLessThan, CustomOpSyntaxCheck, CustomOpFilterKeys, CustomOpFilterDuplicates, CustomRequiredColumn, CustomTableUniqueValue]}
 				customActions={[CustomOverflowAction]}
 				light={this.state.light}
 			/>);
@@ -2291,7 +2343,7 @@ class App extends React.Component {
 				}}
 				propertiesInfo={this.state.propertiesInfo2}
 				propertiesConfig={propertiesConfig}
-				customPanels={[CustomSliderPanel, CustomTogglePanel, CustomButtonPanel, CustomDatasetsPanel,
+				customPanels={[CustomSliderPanel, CustomTogglePanel, CustomTogglePanel2, CustomButtonPanel, CustomDatasetsPanel,
 					EMMeansPanel, FixedEffectsPanel, RandomEffectsPanel, CustomSubjectsPanel]}
 				callbacks={callbacks2}
 				customControls={[CustomToggleControl, CustomTableControl, CustomEmmeansDroplist]}
@@ -2901,6 +2953,57 @@ class App extends React.Component {
 		}));
 	}
 
+	componentDidUpdate(prevProps, prevState) {
+		if (prevState.carbonV12 !== this.state.carbonV12) {
+			this.applyCarbonStylesheet();
+		}
+	}
+
+	// Carbon's v12 appearance is compiled into its CSS (see
+	// assets/styles/harness-v12.scss), so the harness loads two stylesheets,
+	// one compiled for v11 and one for v12. This enables the one that matches
+	// the toggle and disables the other. This is only needed because the harness
+	// can switch versions at runtime; a real application would compile just one.
+	//
+	// The stylesheet being switched to is enabled first and the other is only
+	// disabled once the new one has loaded. A stylesheet that was disabled
+	// before it finished loading is not fetched until it is enabled, so
+	// disabling the old one straight away would leave the page unstyled until
+	// the new one arrives.
+	applyCarbonStylesheet() {
+		const links = Array.from(document.querySelectorAll("link[rel='stylesheet']"));
+		const v12Link = links.find((link) => (link.getAttribute("href") || "").endsWith("/css/harness-v12.css"));
+		const v11Link = links.find((link) => (link.getAttribute("href") || "").endsWith("/css/harness.css"));
+		if (!v12Link || !v11Link) {
+			return;
+		}
+
+		const wantV12 = this.state.carbonV12;
+		const newLink = wantV12 ? v12Link : v11Link;
+		const oldLink = wantV12 ? v11Link : v12Link;
+
+		const disableOld = () => {
+			// Ignore if the toggle has been flipped again while loading.
+			if (this.state.carbonV12 === wantV12) {
+				oldLink.disabled = true;
+			}
+		};
+
+		newLink.disabled = false;
+		if (newLink.sheet) {
+			disableOld();
+		} else {
+			newLink.addEventListener("load", disableOld, { once: true });
+		}
+	}
+
+	handleV12Toggle() {
+		this.setState((prevState) => ({
+			...prevState,
+			carbonV12: !prevState.carbonV12,
+		}));
+	}
+
 	/**
 	 * Handles the CSP-enabled toggle in the toolbar.
 	 * Posts the new value to the server, then navigates to the origin so the
@@ -2999,6 +3102,28 @@ class App extends React.Component {
 						</div>
 					),
 					tooltip: "Enable/disable Content Security Policy (page will reload)"
+				},
+				{ divider: true },
+				{
+					action: "v12-toggle",
+					label: "Carbon v12",
+					enable: true,
+					jsx: (tabIndex) => (
+						<div className="harness-theme-toggle-wrapper" tabIndex={-1}>
+							<Toggle
+								id="harness-toggle-v12"
+								aria-label="Enable Carbon v12 feature flags"
+								size="sm"
+								labelA="v11"
+								labelB="v12"
+								className="toolbar-jsx-obj"
+								toggled={this.state.carbonV12}
+								onToggle={this.handleV12Toggle.bind(this)}
+								tabIndex={tabIndex}
+							/>
+						</div>
+					),
+					tooltip: "Enable/disable Carbon v12 feature flags"
 				},
 				{ divider: true },
 				{
@@ -3104,6 +3229,7 @@ class App extends React.Component {
 		const commonCanvasConfig = this.getCanvasConfig();
 		const commonCanvasConfig2 = this.getCanvasConfig2();
 		const toolbarConfig = this.getToolbarConfig();
+		const notificationBarConfig = this.getNotificationBarConfig();
 
 		const contextMenuConfig = {
 			enableCreateSupernodeNonContiguous: this.state.selectedCreateSupernodeNonContiguous,
@@ -3171,6 +3297,7 @@ class App extends React.Component {
 				actionLabelHandler={this.actionLabelHandler}
 				toolbarConfig={toolbarConfig}
 				notificationConfig={this.state.selectedNotificationConfig ? this.state.notificationConfig : null}
+				notificationBarConfig={notificationBarConfig}
 				contextMenuConfig={contextMenuConfig}
 				keyboardConfig={keyboardConfig}
 				leftFlyoutContent={leftFlyoutContent}
@@ -3249,6 +3376,13 @@ class App extends React.Component {
 		} else if (this.state.selectedExampleApp === EXAMPLE_APP_PROGRESS) {
 			firstCanvas = (
 				<ProgressCanvas
+					ref={this.canvasRef}
+					config={commonCanvasConfig}
+				/>
+			);
+		} else if (this.state.selectedExampleApp === EXAMPLE_APP_EXTERNAL) {
+			firstCanvas = (
+				<ExternalCanvas
 					ref={this.canvasRef}
 					config={commonCanvasConfig}
 				/>
@@ -3400,9 +3534,15 @@ class App extends React.Component {
 		</div>);
 
 		return (
-			<IntlProvider locale={this.locale} defaultLocale="en" messages={this.messages}>
-				{mainView}
-			</IntlProvider>
+			<FeatureFlags
+				enableV12Release={this.state.carbonV12}
+				enableV12Overflowmenu={this.state.carbonV12}
+				enableV12DynamicFloatingStyles={this.state.carbonV12}
+			>
+				<IntlProvider locale={this.locale} defaultLocale="en" messages={this.messages}>
+					{mainView}
+				</IntlProvider>
+			</FeatureFlags>
 		);
 	}
 }

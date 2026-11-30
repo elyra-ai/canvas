@@ -20,10 +20,10 @@ import PaletteFlyout from "../../src/palette/palette-flyout.jsx";
 import { expect } from "chai";
 import CanvasController from "../../src/common-canvas/canvas-controller";
 
-import imageTestPalette from "../test_resources/palettes/image-test-palette.json";
-import testPalette2 from "../test_resources/palettes/test-palette2.json";
-import testPalette3NoDesc from "../test_resources/palettes/test-palette3-no-desc.json";
-import paletteMissingFields from "../test_resources/palettes/test-missing-fields.json";
+import imageTestPalette from "test-resources/jest/palettes/image-test-palette.json";
+import testPalette2 from "test-resources/jest/palettes/test-palette2.json";
+import testPalette3NoDesc from "test-resources/jest/palettes/test-palette3-no-desc.json";
+import paletteMissingFields from "test-resources/jest/palettes/test-missing-fields.json";
 
 
 // This describe() function needs to be positioned above the other describe()
@@ -79,6 +79,33 @@ describe("Palette search renders correctly", () => {
 		await waitFor(() => {
 			expect(container.getElementsByClassName("palette-list-item search-result")).to.have.length(0);
 			expect(container.getElementsByClassName("palette-no-results-title")).to.have.length(1);
+		});
+	});
+
+	it("should filter nodes based on tags", async() => {
+
+		const { container } = createMountedPalette();
+
+		// Simulate click on search input to open palette with search bar
+		const searchInput = container.querySelector("div.palette-flyout-search-container");
+		fireEvent.click(searchInput);
+
+		// "tabular" is a keyword on the "Var. File" node only
+		await simulateSearchEntry(searchInput, "tabular");
+		await waitFor(() => {
+			expect(container.getElementsByClassName("palette-list-item search-result")).to.have.length(1);
+		});
+
+		// "csv" is another keyword on the "Var. File" node only
+		await simulateSearchEntry(searchInput, "csv");
+		await waitFor(() => {
+			expect(container.getElementsByClassName("palette-list-item search-result")).to.have.length(1);
+		});
+
+		// A keyword that exists on no node should return no results
+		await simulateSearchEntry(searchInput, "unknownkeyword");
+		await waitFor(() => {
+			expect(container.getElementsByClassName("palette-list-item search-result")).to.have.length(0);
 		});
 	});
 

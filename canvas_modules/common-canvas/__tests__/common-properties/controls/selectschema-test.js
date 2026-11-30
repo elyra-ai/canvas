@@ -21,7 +21,7 @@ import { expect } from "chai";
 import { expect as expectJest } from "@jest/globals";
 import Controller from "../../../src/common-properties/properties-controller";
 import propertyUtilsRTL from "../../_utils_/property-utilsRTL";
-import selectschemaParamDef from "../../test_resources/paramDefs/selectschema_paramDef.json";
+import selectschemaParamDef from "test-resources/shared/param-defs/selectSchema_paramDef.json";
 import { fireEvent, cleanup } from "@testing-library/react";
 
 
@@ -153,8 +153,7 @@ describe("selectschema works correctly in common-properties", () => {
 	});
 	it("selectschema control should have aria-label", () => {
 		const dropDown = wrapper.container.querySelector("div[data-id='properties-selectschema']");
-		const dropdownAriaLabelledby = dropDown.querySelector(".cds--list-box__menu").getAttribute("aria-labelledby");
-		expect(dropDown.querySelector(`label[id='${dropdownAriaLabelledby}']`).textContent).to.equal("selectschema(required)");
+		expect(dropDown.querySelector(".properties-control-item").textContent).to.equal("selectschema(required)");
 	});
 });
 

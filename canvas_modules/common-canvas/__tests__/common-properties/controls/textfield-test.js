@@ -26,7 +26,7 @@ import { TRUNCATE_LIMIT } from "./../../../src/common-properties/constants/const
 import { render } from "../../_utils_/mount-utils.js";
 import { Provider } from "react-redux";
 import propertyUtilsRTL from "../../_utils_/property-utilsRTL";
-import textfieldParamDef from "../../test_resources/paramDefs/textfield_paramDef.json";
+import textfieldParamDef from "test-resources/shared/param-defs/textField_paramDef.json";
 
 
 const controller = new Controller();
@@ -540,6 +540,26 @@ describe("textfield counter display tests", () => {
 		);
 		const textWrapper = wrapper.container.querySelector("div[data-id='properties-test-text']");
 		// Counter should never show in tables
+		const counter = textWrapper.querySelector(".cds--text-input__label-counter");
+		expect(counter).to.be.null;
+	});
+
+	it("textfield should not show counter when the control is disabled", () => {
+		controller.setPropertiesConfig({ showCharacterCounter: true });
+		controller.updateControlState(propertyId, "disabled");
+		const wrapper = render(
+			<Provider store={controller.getStore()}>
+				<Textfield
+					store={controller.getStore()}
+					control={control}
+					controller={controller}
+					controlItem={controlItem}
+					propertyId={propertyId}
+				/>
+			</Provider>
+		);
+		const textWrapper = wrapper.container.querySelector("div[data-id='properties-test-text']");
+		// Disabled counter fails WCAG 1.4.3 contrast so it is not displayed
 		const counter = textWrapper.querySelector(".cds--text-input__label-counter");
 		expect(counter).to.be.null;
 	});

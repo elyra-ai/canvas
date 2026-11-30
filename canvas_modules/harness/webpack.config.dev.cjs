@@ -18,6 +18,7 @@
 
 // Modules
 
+const fs = require("fs");
 const path = require("path");
 const webpack = require("webpack");
 const babelOptions = require("./scripts/babel/babelOptions.cjs");
@@ -28,24 +29,30 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 // Globals
 
-// Entry & Output files ------------------------------------------------------------>
+// Entry & Output files -------------------------------------------------------------->
 
-const entry = [
-	"webpack-hot-middleware/client",
-	"@babel/polyfill",
-	"./src/client/index.js",
-	"../common-canvas/src/index.scss",
-	"./assets/styles/harness.scss"
-];
+// The harness styles are built twice, once with the Carbon v11 Sass flags
+// (harness.css) and once with the Carbon v12 flags (harness-v12.css). Both are
+// linked from the page and App.js enables one of them depending on the v11/v12
+// toggle. They are separate entries so that each is extracted to its own file.
+const entry = {
+	"main": [
+		"webpack-hot-middleware/client",
+		"@babel/polyfill",
+		"./src/client/index.js",
+		"../common-canvas/src/index.scss"
+	],
+	"harness": ["./assets/styles/harness.scss"],
+	"harness-v12": ["./assets/styles/harness-v12.scss"]
+};
 
 
 const output = {
 	path: path.join(__dirname, ".build"),
 	publicPath: constants.APP_PATH,
-	filename: "js/canvasharness.js",
+	filename: (pathData) => (pathData.chunk.name === "main" ? "js/canvasharness.js" : "js/[name].js"),
 	chunkFilename: "js/canvasharness.chunk.[id].js",
 	sourceMapFilename: "[file].map",
-	devtoolModuleFilenameTemplate: "[resource]",
 	pathinfo: true
 };
 
@@ -126,10 +133,19 @@ const plugins = [
 		template: "./index-dev.html"
 	}),
 	new webpack.HotModuleReplacementPlugin(),
-	// generates the source maps used for debugging.  Used instead of `devtool` option
+	// generates the source maps used for debugging.  Used instead of `devtool` option.
+	// moduleFilenameTemplate normalizes paths so that all source files (including those
+	// outside the harness directory) appear as ./-relative paths under webpack://,
+	// which Chrome DevTools can resolve correctly for breakpoints.
 	new webpack.SourceMapDevToolPlugin({
-		module: true,
-		columns: false
+		filename: "[file].map",
+		moduleFilenameTemplate: (info) => {
+			let absPath = info.absoluteResourcePath;
+			try { absPath = fs.realpathSync(absPath); } catch (e) { /* non-existent paths used as-is */ }
+			const relPath = path.relative(path.join(__dirname, ".."), absPath);
+			return `webpack:///./${relPath.replace(/\\/g, "/")}`;
+		},
+		module: true
 	}),
 	new ReactRefreshWebpackPlugin(),
 ];
@@ -150,9 +166,17 @@ module.exports = {
 			"react-dom": "node_modules/react-dom",
 			"react-redux": "node_modules/react-redux",
 			"react-intl": "node_modules/react-intl",
+			"@carbon/react": "node_modules/@carbon/react",
 			"common-canvas": "src/common-canvas-dev.js"
 		},
-		extensions: [".js", ".jsx", ".json", ".ts", ".tsx"]
+		extensions: [".js", ".jsx", ".json", ".ts", ".tsx"],
+		symlinks: false
+	},
+	// A single shared runtime is required because there are multiple entries on
+	// the page. Otherwise each entry's runtime registers the same global HMR
+	// callback and hot updates fail with "Cannot set properties of undefined".
+	optimization: {
+		runtimeChunk: "single"
 	},
 	output: output,
 	module: {

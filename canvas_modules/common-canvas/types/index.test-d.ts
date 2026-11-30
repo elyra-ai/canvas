@@ -15,8 +15,8 @@
  */
 
 import SampleContent from "./sample-content.tsx";
-import allTypesCanvas from "../../harness/test_resources/diagrams/allTypesCanvas.json";
-import modelerPalette from "../../harness/test_resources/palettes/modelerPalette.json";
+import allTypesCanvas from "test-resources/shared/pipeline-flows/allTypesCanvas.json";
+import modelerPalette from "test-resources/shared/palettes/modelerPalette.json";
 
 import type {
   PipelineFlowDef,
@@ -138,6 +138,15 @@ const commonCanvasAll = new CommonCanvas({
     action: "notification",
     label: "label1",
     emptyMessage: "No notifications",
+  },
+  notificationBarConfig: {
+    title: "Title",
+    subtitle: "Subtitle",
+    kind: "error",
+    actionButtonLabel: "Action",
+    onActionButtonClick: () => {},
+    onCloseButtonClick: () => {},
+    screenReaderText: "Details"
   },
   contextMenuConfig: { enableCreateSupernodeNonContiguous: true },
   keyboardConfig: { actions: { delete: false } },

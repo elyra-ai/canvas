@@ -23,7 +23,7 @@ import { expect } from "chai";
 import { cleanup, fireEvent } from "@testing-library/react";
 import sinon from "sinon";
 import SliderControl from "./../../../src/common-properties/controls/slider";
-import sliderParamDef from "../../test_resources/paramDefs/slider_paramDef.json";
+import sliderParamDef from "test-resources/shared/param-defs/slider_paramDef.json";
 
 describe("SliderControl renders correctly", () => {
 
@@ -75,7 +75,7 @@ describe("SliderControl renders correctly", () => {
 				<SliderControl control = {control}
 					propertyId = {propertyId}
 					controller = {controller}
-					controlItem = "Slider Label"
+					controlItem = {<label htmlFor="dummy-slider" className="properties-control-label">Slider Label</label>}
 				/>
 			</Provider>
 		);
@@ -203,7 +203,7 @@ describe("error messages renders correctly for slider controls", () => {
 	});
 
 	it("slider component should have correct classnames", () => {
-		expect(container.querySelectorAll("div.properties-slider")).to.have.length(8);
+		expect(container.querySelectorAll("div.properties-slider")).to.have.length(9);
 	});
 
 	it("shows error message for slider component", () => {

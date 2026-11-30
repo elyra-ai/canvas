@@ -25,7 +25,7 @@ import Controller from "../../../src/common-properties/properties-controller";
 import propertyUtilsRTL from "../../_utils_/property-utilsRTL";
 import { TRUNCATE_LIMIT } from "./../../../src/common-properties/constants/constants.js";
 
-import listParamDef from "../../test_resources/paramDefs/list_paramDef.json";
+import listParamDef from "test-resources/shared/param-defs/list_paramDef.json";
 import { fireEvent, cleanup } from "@testing-library/react";
 
 const controlString = {
@@ -253,7 +253,7 @@ describe("list renders correctly for array[string]", () => {
 		expect(listWrapper.querySelectorAll(".properties-textinput-readonly")).to.have.length(1);
 		const validationMsg = listWrapper.querySelectorAll("div.properties-validation-message.inTable");
 		expect(validationMsg).to.have.length(1);
-		expect(validationMsg[0].querySelectorAll("svg.canvas-state-icon-error")).to.have.length(1);
+		expect(validationMsg[0].querySelectorAll("svg.state-icon-error")).to.have.length(1);
 	});
 
 	it("should select rows in `list` control table using keyboard", () => {
