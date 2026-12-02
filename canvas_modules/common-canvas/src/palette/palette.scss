@@ -380,11 +380,20 @@ $palette-dialog-list-item-height: 46px;
 }
 
 .palette-flyout-search-container {
+	box-sizing: border-box;
 	height: $palette-search-container-height;
 	width: calc(100% - 1px);
+	// The dark line under the search field is drawn by this container so it
+	// looks the same with Carbon v11 and v12, which style the search input's
+	// own border differently.
+	border-bottom: 1px solid carbon.$border-strong;
+	overflow: hidden;
 
 	.palette-flyout-search {
-		height: 100%;
+		// One pixel taller than the container's content area so that any bottom
+		// border Carbon draws on the input (v11) is clipped, leaving only the
+		// container's border.
+		height: calc(100% + 1px);
 		overflow: hidden;
 		// Move the magnifying glass icon to be positioned over the category icons
 		// in the palette, as required from DUX review.
@@ -399,15 +408,7 @@ $palette-dialog-list-item-height: 46px;
 		// Position the search text to be directly over the category text in the
 		// palette as, required from DUX review.
 		input {
-			// Carbon v12 draws the input's border (rounded, subtle on the top and
-			// sides, strong at the bottom) with a background gradient. Remove it and
-			// use the same plain bottom border as Carbon v11, so the field looks the
-			// same in both versions.
-			background-image: none;
-			background-color: carbon.$field-01;
-			border: none;
-			border-bottom: 1px solid carbon.$border-strong;
-			border-radius: 0;
+			background: carbon.$field-01;
 			height: 100%;
 			padding-right: carbon.$spacing-09;
 			padding-left: 53px;
