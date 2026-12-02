@@ -225,7 +225,8 @@ $panel-border-color: carbon.$border-subtle-01;
 .common-canvas-grid-horizontal {
 	height: 100%;
 	width: 100%;
-	overflow: hidden;
+	overflow-x: auto;
+	overflow-y: hidden;
 	display: grid;
 	grid-template-rows: 1fr;
 	grid-template-columns: var(--canvas-grid-cols);
