@@ -38,7 +38,7 @@
     "@babel/polyfill": "7.12.1",
     "@babel/preset-env": "7.24.3",
     "@babel/preset-react": "7.24.1",
-    "@carbon/charts": "1.15.3",
+    "@carbon/charts": "1.27.27",
     "@carbon/charts-react": "1.15.3",
     "@carbon/ibm-products": "^2.85.0",
     "@carbon/react": "1.120.0",
