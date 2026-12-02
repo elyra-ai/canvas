@@ -428,6 +428,13 @@ $palette-dialog-list-item-height: 46px;
 				content: none;
 			}
 		}
+
+		// With Carbon v12 the close button is vertically centered by Carbon
+		// (top: 50% and a translateY transform), so the top margin above would
+		// push it lower than it appears in v11.
+		&.palette-flyout-search--v12 button {
+			margin-top: 0;
+		}
 	}
 }
 
