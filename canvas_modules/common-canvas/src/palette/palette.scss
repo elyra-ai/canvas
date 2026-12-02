@@ -399,7 +399,15 @@ $palette-dialog-list-item-height: 46px;
 		// Position the search text to be directly over the category text in the
 		// palette as, required from DUX review.
 		input {
-			background: carbon.$field-01;
+			// Carbon v12 draws the input's border (rounded, subtle on the top and
+			// sides, strong at the bottom) with a background gradient. Remove it and
+			// use the same plain bottom border as Carbon v11, so the field looks the
+			// same in both versions.
+			background-image: none;
+			background-color: carbon.$field-01;
+			border: none;
+			border-bottom: 1px solid carbon.$border-strong;
+			border-radius: 0;
 			height: 100%;
 			padding-right: carbon.$spacing-09;
 			padding-left: 53px;
