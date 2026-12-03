@@ -33,7 +33,7 @@ import { upgradePipelineFlow, extractVersion, LATEST_VERSION } from "@elyra/pipe
 import { upgradePalette, extractPaletteVersion, LATEST_PALETTE_VERSION } from "./schemas-utils/upgrade-palette.js";
 
 
-import { ASSOCIATION_LINK, NODE_LINK, ERROR, WARNING, SUCCESS, INFO, CREATE_PIPELINE,
+import { ASSOCIATION_LINK, NODE_LINK, ERROR, WARNING, WARNING_ALT, SUCCESS, INFO, INFO_SQUARE, CREATE_PIPELINE,
 	CLONE_COMMENT, CLONE_COMMENT_LINK, CLONE_NODE, CLONE_NODE_LINK, CLONE_PIPELINE, SUPER_NODE,
 	CONNECTED_BRANCH, CONNECTED_UPSTREAM, CONNECTED_DOWNSTREAM,
 	SAVE_ZOOM_LOCAL_STORAGE, SAVE_ZOOM_PIPELINE_FLOW
@@ -1826,13 +1826,15 @@ export default class ObjectModel {
 		return node ? node.messages : null;
 	}
 
-	// Returns the maximum message type from all notification messages.
+	// Returns the maximum message type from all notification messages. The
+	// "warning-alt" and "info-square" types are treated as "warning" and "info"
+	// respectively.
 	getNotificationMessagesMaxType() {
 		const notificationMessages = this.getNotificationMessages();
 		const errorMessages = this.getNotificationMessages(ERROR);
-		const warningMessages = this.getNotificationMessages(WARNING);
+		const warningMessages = notificationMessages.filter((m) => m.type === WARNING || m.type === WARNING_ALT);
 		const successMessages = this.getNotificationMessages(SUCCESS);
-		const infoMessages = this.getNotificationMessages(INFO);
+		const infoMessages = notificationMessages.filter((m) => m.type === INFO || m.type === INFO_SQUARE);
 
 		let maxMessageType = null;
 		if (notificationMessages.length > 0) {

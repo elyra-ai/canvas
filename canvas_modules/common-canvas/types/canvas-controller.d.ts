@@ -310,8 +310,10 @@ export interface PipelineObjectStyle {
  * https://elyra-ai.github.io/canvas/03.04.05-notification-messages/ */
 export type NotificationMsgType =
   | "info"
+  | "info-square"
   | "success"
   | "warning"
+  | "warning-alt"
   | "error"
   | ""
   | undefined
@@ -820,7 +822,7 @@ export declare class CanvasController {
      * message is an object with these fields:
      * {
      *   "id": string (Required),
-     *   "type" : enum, oneOf ["info", "success", "warning", "error"] (Required),
+     *   "type" : enum, oneOf ["info", "info-square", "success", "warning", "warning-alt", "error"] (Required),
      *   "callback": function, the callback function when a message is clicked (Required),
      *   "title": string (Optional),
      *   "content": string, html, JSX Object (Optional),
@@ -836,6 +838,8 @@ export declare class CanvasController {
      *
      * Returns the maximum notification message type present in the current set
      * of notification messages. For this: ("error" > "warning" > "success" > "info")
+     * The "warning-alt" and "info-square" types are treated as "warning" and
+     * "info" respectively.
      * @returns `"info" | "success" | "warning" | "error";`
      */
     getNotificationMessagesMaxType(): NotificationMsgType;
