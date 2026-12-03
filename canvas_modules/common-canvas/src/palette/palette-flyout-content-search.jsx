@@ -19,6 +19,7 @@ import { injectIntl } from "react-intl";
 import PropTypes from "prop-types";
 import defaultMessages from "../../locales/palette/locales/en.json";
 import { Search } from "@carbon/react";
+import withCarbonV12 from "../common-canvas/with-carbon-v12.jsx";
 
 class PaletteFlyoutContentSearch extends React.Component {
 
@@ -49,11 +50,13 @@ class PaletteFlyoutContentSearch extends React.Component {
 	render() {
 		const placeHolder = this.props.intl.formatMessage({ id: "palette.flyout.search.placeholder", defaultMessage: defaultMessages["palette.flyout.search.placeholder"] });
 
+		const searchClass = "palette-flyout-search" + (this.props.carbonV12 ? " palette-flyout-search--v12" : "");
+
 		return (
 			// palette-flyout-search id added for hopscotch tours
 			<div className="palette-flyout-search-container" id="palette-flyout-search">
 				<Search
-					className="palette-flyout-search"
+					className={searchClass}
 					placeholder={placeHolder}
 					onChange={this.handleSearchStringChange}
 					size="sm"
@@ -70,7 +73,8 @@ PaletteFlyoutContentSearch.propTypes = {
 	intl: PropTypes.object.isRequired,
 	handleSearchStringChange: PropTypes.func.isRequired,
 	isPaletteWide: PropTypes.bool,
-	canvasController: PropTypes.object.isRequired
+	canvasController: PropTypes.object.isRequired,
+	carbonV12: PropTypes.bool // Internal: set by withCarbonV12 when enable-v12-release flag is active
 };
 
-export default injectIntl(PaletteFlyoutContentSearch);
+export default withCarbonV12(injectIntl(PaletteFlyoutContentSearch));

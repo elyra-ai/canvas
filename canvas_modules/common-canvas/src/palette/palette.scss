@@ -386,6 +386,7 @@ $palette-dialog-list-item-height: 46px;
 	.palette-flyout-search {
 		height: 100%;
 		overflow: hidden;
+		border-bottom: 1px solid carbon.$border-strong-01;
 		// Move the magnifying glass icon to be positioned over the category icons
 		// in the palette, as required from DUX review.
 		.cds--search-magnifier svg {
@@ -403,6 +404,7 @@ $palette-dialog-list-item-height: 46px;
 			height: 100%;
 			padding-right: carbon.$spacing-09;
 			padding-left: 53px;
+			border-bottom: none;
 		}
 
 		// Position the x icon button to the right (when it appears after the user
@@ -418,6 +420,25 @@ $palette-dialog-list-item-height: 46px;
 
 			&.cds--search-close::before {
 				content: none;
+			}
+		}
+
+		// Styles specific to Carbon v12.
+		&.palette-flyout-search--v12 {
+			input {
+				// Carbon v12 draws the input's border (rounded, subtle on the top and
+				// sides, strong at the bottom) with a background gradient. Remove it and
+				// use the same plain bottom border as Carbon v11, so the field looks the
+				// same in both versions.
+				background-image: none;
+				border: none;
+			}
+
+			// Carbon v12 vertically centers the close button (top: 50% and a
+			// translateY transform), so the top margin above would push it lower
+			// than it appears in v11.
+			button {
+				margin-top: 0;
 			}
 		}
 	}
