@@ -89,7 +89,9 @@ export const TIP_STATE_TAG = "State Tag";
 
 export const NOTIFICATION_MESSAGE_TYPE = {
 	INFO: "info",
+	INFO_SQUARE: "info-square",
 	WARNING: "warning",
+	WARNING_ALT: "warning-alt",
 	ERROR: "error",
 	SUCCESS: "success",
 	UNSPECIFIED: "unspecified"
