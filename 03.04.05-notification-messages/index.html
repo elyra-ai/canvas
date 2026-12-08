@@ -3483,7 +3483,7 @@ where:</p>
 <p><strong>id</strong> (string, required): this is a unique ID assigned to the notification message. This is passed as a parameter in the callback (see below) and is used to reference messages when deleting them through the <code>CanvasController</code> API.</p>
 </li>
 <li>
-<p><strong>type</strong> (string, required): this must be one of four values: &ldquo;info&rdquo;, &ldquo;success&rdquo;, &ldquo;warning&rdquo;, or &ldquo;error&rdquo;. If <code>type</code> is null, empty string, or undefined, the message type will be &ldquo;unspecified&rdquo;.</p>
+<p><strong>type</strong> (string, required): this must be one of six values: &ldquo;error&rdquo;, &ldquo;info&rdquo;, &ldquo;info-square&rdquo;, &ldquo;success&rdquo;, &ldquo;warning&rdquo; or &ldquo;warning-alt&rdquo;. If <code>type</code> is null, empty string, or undefined, the message type will be &ldquo;unspecified&rdquo;. For the purposes of the notification panel icon&rsquo;s highest severity indicator, &ldquo;info-square&rdquo; is treated as &ldquo;info&rdquo; and &ldquo;warning-alt&rdquo; is treated as &ldquo;warning&rdquo;.</p>
 </li>
 <li>
 <p><strong>title</strong> (string or JSX object): the title of the notification message.</p>

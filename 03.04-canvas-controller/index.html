@@ -4212,7 +4212,7 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 <span class="c1">// message is an object with these fields:</span>
 <span class="c1">// {</span>
 <span class="c1">//   "id": string (Required),</span>
-<span class="c1">//   "type" : enum, oneOf ["info", "success", "warning", "error"] (Required),</span>
+<span class="c1">//   "type" : enum, oneOf ["info", "info-square", "success", "warning", "warning-alt", "error"] (Required),</span>
 <span class="c1">//   "callback": function, the callback function when a message is clicked (Required),</span>
 <span class="c1">//   "title": string (Optional),</span>
 <span class="c1">//   "content": string, html, JSX Object (Optional),</span>
@@ -4223,6 +4223,8 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 
 <span class="c1">// Returns the maximum notification message type present in the current set</span>
 <span class="c1">// of notification messages. For this: ("error" &gt; "warning" &gt; "success" &gt; "info")</span>
+<span class="c1">// The "warning-alt" and "info-square" types are treated as "warning" and</span>
+<span class="c1">// "info" respectively.</span>
 <span class="nx">getNotificationMessagesMaxType</span><span class="p">()</span>
 </code></pre></div></p>
 <h2 id="node-and-comment-methods">Node AND comment methods<a class="headerlink" href="#node-and-comment-methods" title="Permanent link">&para;</a></h2>
