@@ -114,7 +114,9 @@ export const SHAPE_PORT_ARCS = "port-arcs";
 
 export const ERROR = "error";
 export const WARNING = "warning";
+export const WARNING_ALT = "warning-alt";
 export const INFO = "info";
+export const INFO_SQUARE = "info-square";
 export const SUCCESS = "success";
 
 export const HORIZONTAL = "horizontal";

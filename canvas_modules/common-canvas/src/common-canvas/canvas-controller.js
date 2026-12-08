@@ -734,7 +734,7 @@ export default class CanvasController {
 	// message is an object with these fields:
 	// {
 	//   "id": string (Required),
-	//   "type" : enum, oneOf ["info", "success", "warning", "error"] (Required),
+	//   "type" : enum, oneOf ["info", "info-square", "success", "warning", "warning-alt", "error"] (Required),
 	//   "callback": function, the callback function when a message is clicked (Required),
 	//   "title": string (Optional),
 	//   "content": string, html, JSX Object (Optional),
@@ -747,6 +747,8 @@ export default class CanvasController {
 
 	// Returns the maximum notification message type present in the current set
 	// of notification messages. For this: ("error" > "warning" > "success" > "info")
+	// The "warning-alt" and "info-square" types are treated as "warning" and
+	// "info" respectively.
 	getNotificationMessagesMaxType() {
 		return this.objectModel.getNotificationMessagesMaxType();
 	}

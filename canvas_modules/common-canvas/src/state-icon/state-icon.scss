@@ -24,7 +24,8 @@ svg.state-icon-success {
 	fill: carbon.$support-success;
 }
 
-svg.state-icon-warning {
+svg.state-icon-warning,
+svg.state-icon-warning-alt {
 	fill: carbon.$support-warning;
 	[data-icon-path="inner-path"] { // exclamation mark
 		fill: carbon.$gray-100; // fixed dark color, independent of theme
@@ -32,6 +33,7 @@ svg.state-icon-warning {
 	}
 }
 
-svg.state-icon-info {
+svg.state-icon-info,
+svg.state-icon-info-square {
 	fill: carbon.$support-info;
 }
