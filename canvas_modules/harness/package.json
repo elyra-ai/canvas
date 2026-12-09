@@ -4,12 +4,12 @@
   "private": true,
   "license": "Apache-2.0",
   "scripts": {
-    "start": "NODE_ENV=development node index.js",
-    "build": "npx stylelint 'src/**/*.scss' 'assets/**/*.scss' && grunt",
+    "start": "cross-env NODE_ENV=development node index.js",
+    "build": "npx stylelint \"src/**/*.scss\" \"assets/**/*.scss\" && grunt",
     "test": "npx cypress open",
-    "bundle-report": "NODE_ENV=production BUNDLE_REPORT=true grunt",
-    "start-prod": "NODE_ENV=production node index.js",
-    "build-prod": "npx stylelint 'src/**/*.scss' 'assets/**/*.scss' && NODE_ENV=production grunt --max-old-space-size=8192"
+    "bundle-report": "cross-env NODE_ENV=production BUNDLE_REPORT=true grunt",
+    "start-prod": "cross-env NODE_ENV=production node index.js",
+    "build-prod": "npx stylelint \"src/**/*.scss\" \"assets/**/*.scss\" && cross-env NODE_ENV=production grunt --max-old-space-size=8192"
   },
   "type": "module",
   "engines": {
@@ -48,6 +48,7 @@
     "autoprefixer": "10.4.19",
     "babel-loader": "9.1.3",
     "babel-plugin-lodash": "3.3.4",
+    "cross-env": "10.1.0",
     "css-loader": "6.10.0",
     "cypress": "16.5.0",
     "eslint": "9.36.0",
