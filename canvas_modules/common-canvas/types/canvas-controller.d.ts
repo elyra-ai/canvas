@@ -47,7 +47,10 @@ import type {
   CanvasAssociationLink
 } from "@elyra/pipeline-schemas/types/index.d.ts";
 
+import type { IntlShape } from "react-intl";
+
 import type { Action } from "./action.d.ts";
+import type { CanvasConfig } from "./common-canvas.d.ts";
 
 /** Existing internal common canvas actions */
 export type InternalAction =
@@ -572,6 +575,37 @@ export declare class CanvasController {
     getAutoSourceNode(autoLinkOnlyFromSelNodes: boolean, pipelineId?: PipelineId): CanvasNode | null;
 
     /**
+     * ## Config methods
+     * https://elyra-ai.github.io/canvas/03.04-canvas-controller/#config-methods
+     */
+
+    /**
+     * Returns the canvas config object currently in use.
+     * https://elyra-ai.github.io/canvas/03.02.01-canvas-config/
+     * @returns the canvas config object
+     */
+    getCanvasConfig(): CanvasConfig;
+
+    /**
+     * Sets the canvas config object.
+     * https://elyra-ai.github.io/canvas/03.02.01-canvas-config/
+     *
+     * Note: This method should only be called when the Canvas Controller is
+     * not being used in conjunction with a CommonCanvas React object. When a
+     * CommonCanvas React object is used, the config is provided through the
+     * `config` prop and it will be set by CommonCanvas.
+     * @param config - The canvas config object
+     */
+    setCanvasConfig(config: CanvasConfig): void;
+
+    /**
+     * Returns the intl object (from the react-intl library) that is being used
+     * for localizing strings in Common Canvas.
+     * @returns the intl object
+     */
+    getIntl(): IntlShape;
+
+    /**
      * ## Palette methods
      * https://elyra-ai.github.io/canvas/03.04-canvas-controller/#palette-methods
      */
@@ -774,6 +808,18 @@ export declare class CanvasController {
     getSelectedComments(): CanvasComment[];
 
     /**
+     * Returns the selected links for the currently displayed pipeline.
+     * @returns the currently selected links.
+     */
+    getSelectedLinks(): CanvasLink[];
+
+    /**
+     * Returns the currently selected objects (nodes, comments and links).
+     * @returns the currently selected objects.
+     */
+    getSelectedObjects(): CanvasObject[];
+
+    /**
      * Returns the ID of the pipeline in which the currently selected objects
      * exist. Only one pipeline may contain selected objects.
      * @returns a pipeline ID
@@ -791,6 +837,45 @@ export declare class CanvasController {
      * @returns true if nodes are linked
      */
     areSelectedNodesContiguous(): boolean;
+
+    /**
+     * Returns true if at least one object is selected and all the objects in
+     * the pipeline containing the selections are selected. Links are only
+     * included in the check if the `enableLinkSelection` config parameter is
+     * set to "Detachable".
+     * @returns true if all the objects are selected
+     */
+    areAllObjectsSelected(): boolean;
+
+    /**
+     * Returns true if the object identified by the objectId is currently
+     * selected.
+     * @param objectId - The ID of the object
+     * @param pipelineId - The ID of the pipeline that contains the object
+     * @returns true if the object is selected
+     */
+    isSelected(objectId: CanvasObjectId, pipelineId: PipelineId): boolean;
+
+    /**
+     * Selects the object identified by the objId in the pipeline identified by
+     * the pipelineId, changing the current selections according to the range
+     * and augment parameters.
+     * @param objId - The ID of the object to be selected
+     * @param range - A boolean to indicate the user has requested a range
+     *                selection (shift key pressed) which will select all the
+     *                nodes connecting the currently selected nodes to the
+     *                object.
+     * @param augment - A boolean to indicate the object should be added to (or
+     *                  toggled in) the current selections (meta key pressed)
+     *                  rather than replacing them.
+     * @param pipelineId - The ID of the pipeline that contains the object
+     */
+    selectObject(
+      objId: CanvasObjectId,
+      range: boolean,
+      augment: boolean,
+      pipelineId: PipelineId
+    ): void;
 
     /**
      * ## Notification messages methods
@@ -890,6 +975,7 @@ export declare class CanvasController {
     /**
      * Deletes the object specified by the ID in the pipeline specified by
      * pipeline ID.
+     * @deprecated Use deleteNode or deleteComment as appropriate instead.
      * @param id - The ID of the object to be deleted.
      * @param pipelineId - Optional. The ID of the pipeline of the node.
      *                     Defaults to the currently displayed pipeline.
@@ -1950,6 +2036,17 @@ export declare class CanvasController {
     ): void;
 
     /**
+     * Sets the current links array for a pipeline to the list passed in.
+     * @param linkList - An array of links to replace the current array.
+     * @param pipelineId - Optional. The ID of the pipeline of the links.
+     *                     Defaults to the currently displayed pipeline.
+     */
+    setLinks(
+      linkList: CanvasLink[],
+      pipelineId?: PipelineId
+    ): void;
+
+    /**
      * Deletes a link
      * @param source - The link to delete
      * @param pipelineId - Optional. The ID of the pipeline of the link.
@@ -2464,6 +2561,45 @@ export declare class CanvasController {
      */
 
     /**
+     * Performs edit actions, based on the cmndData passed in, to the object
+     * model which result in changes to the displayed canvas. Returns true if
+     * the action completes successfully and false if it does not complete,
+     * for example, if the host application cancels the action by returning
+     * false from the beforeEditActionHandler.
+     * @param cmndData - An object containing an editType field that identifies the
+     *               action, along with the other fields required by that action.
+     * @returns true if the action completed successfully, false otherwise
+     */
+    editActionHandler(
+      cmndData: { editType: string; pipelineId?: PipelineId; [key: string]: unknown }
+    ): boolean;
+
+    /**
+     * Performs the edit action using the cmndData parameter, which contains the
+     * appropriate action parameters, without executing any of the preprocessing
+     * or the beforeEditActionHandler callback. This is useful for applications
+     * that need to do asynchronous activity in their beforeEditActionHandler
+     * code. Those applications should call this method to execute the command,
+     * after their asynchronous activity has ended, instead of the
+     * editActionHandler method otherwise the host app's beforeEditActionHandler
+     * callback will be called a second time.
+     * @param cmndData - An object containing an editType field that identifies the
+     *               action, along with the other fields required by that action.
+     * @returns true if the action completed successfully, false otherwise
+     */
+    editAction(
+      cmndData: { editType: string; pipelineId?: PipelineId; [key: string]: unknown }
+    ): boolean;
+
+    /**
+     * Returns the command stack object.
+     * It is recommended that the command stack functions in the Canvas
+     * Controller be used for command stack interactions instead.
+     * @returns the command stack object
+     */
+    getCommandStack(): object;
+
+    /**
      * Adds the command object to the command stack which will cause the
      * do() method of the command to be called.
      */
@@ -2661,10 +2797,14 @@ export declare class CanvasController {
      * either a canvas object or the string "CanvasFocus".
      * @param focusObj - The Canvas object or the string "CanvasFocus" where the focus should be set
      * @param evt - The event object
+     * @param force - Optional. If true, the focus is set on the object even
+     *                if the active element is not inside the canvas.
+     *                Defaults to false.
      */
     setFocusObject(
       focusObj: "CanvasFocus" | CanvasObject,
-      evt: Event
+      evt: Event,
+      force?: boolean
     ): void;
 
     /** Returns true of the focus in currently on the flow editor canvas
