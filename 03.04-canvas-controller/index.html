@@ -1286,6 +1286,8 @@
       
         
       
+        
+      
     
     
     
@@ -2153,6 +2155,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pipeline-flow-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2168,6 +2181,17 @@
     <span class="md-ellipsis">
       
         Pipeline methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config methods
       
     </span>
   </a>
@@ -2550,14 +2574,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03.04.06-styling-objects/" class="md-nav__link">
+      <a href="../03.04.06-styling-with-classes/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Styling Canvas Objects
+    Styling with classes
   
 
     
@@ -2977,6 +3001,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../03.14-context-menu-wrapper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context Menu Wrapper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -2995,10 +3047,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_20" >
         
           
-          <label class="md-nav__link" for="__nav_4_19" id="__nav_4_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_20" id="__nav_4_20_label" tabindex="0">
             
   
   
@@ -3016,8 +3068,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_19">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_20">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3034,14 +3086,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03.30.01-context-menu-wrapper/" class="md-nav__link">
+      <a href="../03.30.01-styling-objects/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Context Menu Wrapper
+    Styling Canvas Objects
   
 
     
@@ -3692,6 +3744,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pipeline-flow-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3707,6 +3770,17 @@
     <span class="md-ellipsis">
       
         Pipeline methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config methods
       
     </span>
   </a>
@@ -3992,13 +4066,25 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 <p>In most cases within the API, the pipelineId parameter is optional. If pipelineId is omitted, the method will default to the pipeline that is currently displayed in the main canvas viewport.</p>
 <p>Warning 1: Do not alter the IDs of objects that currently exist on the canvas. Changing object IDs can cause internal problems, in particular with the command stack.</p>
 <p>Warning 2: When using external pipeline flows, Pipeline IDs must be globally unique identifiers.</p>
+<h2 id="constructor">Constructor<a class="headerlink" href="#constructor" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Creates a new CanvasController instance.</span>
+<span class="c1">// instanceId - Optional. The ID for this instance of the canvas controller.</span>
+<span class="c1">// It can be a string or a number. If omitted, a unique ID is auto-generated.</span>
+<span class="c1">// Providing a fixed value is useful, for example, in server side rendering to</span>
+<span class="c1">// prevent a new ID being created each time the page is refreshed.</span>
+<span class="c1">// The ID can be retrieved using the getInstanceId() method.</span>
+<span class="kr">constructor</span><span class="p">(</span><span class="nx">instanceId</span><span class="p">)</span>
+</code></pre></div>
+<p>For example:
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">canvasController</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">CanvasController</span><span class="p">(</span><span class="s2">"my-canvas-instance"</span><span class="p">);</span>
+</code></pre></div></p>
 <p>The API provides the following:</p>
 <h2 id="pipeline-flow-methods">Pipeline Flow methods<a class="headerlink" href="#pipeline-flow-methods" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1">// Loads the pipelineFlow document provided into Common Canvas and displays it.</span>
 <span class="c1">// The document must conform to the pipelineFlow schema as documented in the</span>
 <span class="c1">// elyra-ai pipeline-schemas repo. Documents conforming to older versions may be</span>
 <span class="c1">// provided but they will be upgraded to the most recent version.</span>
-<span class="nx">setPipelineFlow</span><span class="p">(</span><span class="nx">flow</span><span class="p">)</span>
+<span class="nx">setPipelineFlow</span><span class="p">(</span><span class="nx">pipelineFlow</span><span class="p">)</span>
 
 <span class="c1">// Clears the pipeline flow and displays an empty canvas.</span>
 <span class="nx">clearPipelineFlow</span><span class="p">()</span>
@@ -4023,6 +4109,11 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 <span class="c1">// format.</span>
 <span class="nx">getCanvasInfo</span><span class="p">()</span>
 
+<span class="c1">// Returns a unique identifier for this instance of Common Canvas.</span>
+<span class="c1">// The instanceId can be set via the constructor parameter or will be</span>
+<span class="c1">// auto-generated.</span>
+<span class="nx">getInstanceId</span><span class="p">()</span>
+
 <span class="c1">// Returns the IDs of the ancestor pipeline of the pipeline ID passed in.</span>
 <span class="nx">getAncestorPipelineIds</span><span class="p">(</span><span class="nx">pipelineId</span><span class="p">)</span>
 
@@ -4030,11 +4121,15 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 <span class="c1">// and setLinkStyle methods for details on setting styles.</span>
 <span class="c1">// temporary - is a boolean that indicates whether temporary or permanent</span>
 <span class="c1">// styles should be removed.</span>
+<span class="c1">// @Deprecated It is recommended to use a class applied to the node, link or</span>
+<span class="c1">// comment along with associated CSS instead of using styles.</span>
 <span class="nx">removeAllStyles</span><span class="p">(</span><span class="nx">temporary</span><span class="p">)</span>
 
 <span class="c1">// Specifies the new styles for objects that are not highlighted during</span>
 <span class="c1">// branch highlighting.</span>
 <span class="c1">// newStyle - is a style specification object.</span>
+<span class="c1">// @Deprecated It is recommended to use a class applied to the node, link or</span>
+<span class="c1">// comment along with associated CSS instead of using styles.</span>
 <span class="nx">setSubdueStyle</span><span class="p">(</span><span class="nx">newStyle</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="pipeline-methods">Pipeline methods<a class="headerlink" href="#pipeline-methods" title="Permanent link">&para;</a></h2>
@@ -4057,14 +4152,43 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 <span class="nx">getFlowMessages</span><span class="p">(</span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Returns a boolean to indicate whether there are any messages of</span>
-<span class="c1">// includeMsgsType in the pipeline identified by the pipeline ID passed in.</span>
-<span class="c1">// includeMsgsType - can be either "error" or "warning"</span>
-<span class="nx">isFlowValid</span><span class="p">(</span><span class="nx">includeMsgTypes</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+<span class="c1">// includeMsgType in the pipeline identified by the pipeline ID passed in.</span>
+<span class="c1">// includeMsgType - can be either "error" or "warning"</span>
+<span class="nx">isFlowValid</span><span class="p">(</span><span class="nx">includeMsgType</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Rearranges the nodes in the canvas in the direction specified for the</span>
 <span class="c1">// pipeline ID passed in.</span>
 <span class="c1">// layoutDirection - can be "horizontal" or "vertical"</span>
 <span class="nx">autoLayout</span><span class="p">(</span><span class="nx">layoutDirection</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+
+<span class="c1">// Returns the auto source node for automatic linking based on current canvas</span>
+<span class="c1">// state. This is a wrapper for CanvasUtils.getAutoSourceNode() that provides</span>
+<span class="c1">// the necessary parameters from the canvas controller's current state.</span>
+<span class="c1">// autoLinkOnlyFromSelNodes - If true, only selected nodes are considered</span>
+<span class="c1">// as source</span>
+<span class="c1">// pipelineId - Optional. The ID of the pipeline. Defaults to the currently</span>
+<span class="c1">// displayed pipeline.</span>
+<span class="c1">// Returns the source node object for auto-linking, or null if no suitable</span>
+<span class="c1">// source was found.</span>
+<span class="nx">getAutoSourceNode</span><span class="p">(</span><span class="nx">autoLinkOnlyFromSelNodes</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="config-methods">Config methods<a class="headerlink" href="#config-methods" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Returns the canvas config object currently in use. See the</span>
+<span class="c1">// canvas configuration page for the fields it can contain.</span>
+<span class="nx">getCanvasConfig</span><span class="p">()</span>
+
+<span class="c1">// Sets the canvas config object. See the canvas configuration page for the</span>
+<span class="c1">// fields it can contain.</span>
+<span class="c1">// Note: This method should only be called when the Canvas Controller is not</span>
+<span class="c1">// being used in conjunction with a CommonCanvas React object. When a</span>
+<span class="c1">// CommonCanvas React object is used, the config is provided through the</span>
+<span class="c1">// `config` prop and it will be set by CommonCanvas.</span>
+<span class="c1">// config - The canvas config object</span>
+<span class="nx">setCanvasConfig</span><span class="p">(</span><span class="nx">config</span><span class="p">)</span>
+
+<span class="c1">// Returns the intl object (from the react-intl library) that is being used</span>
+<span class="c1">// for localizing strings in Common Canvas.</span>
+<span class="nx">getIntl</span><span class="p">()</span>
 </code></pre></div>
 <h2 id="palette-methods">Palette methods<a class="headerlink" href="#palette-methods" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1">// Loads the palette data as described in the palette schema in</span>
@@ -4137,7 +4261,7 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 <span class="nx">getPaletteNodeById</span><span class="p">(</span><span class="nx">nodeId</span><span class="p">)</span>
 
 <span class="c1">// Returns the category of the palette node identified by the operator passed in</span>
-<span class="nx">getCategoryForNode</span><span class="p">(</span><span class="nx">nodeOpIdRef</span><span class="p">)</span>
+<span class="nx">getCategoryForNode</span><span class="p">(</span><span class="nx">operatorId</span><span class="p">)</span>
 
 <span class="c1">// Converts a node template from the format use in the palette (that conforms</span>
 <span class="c1">// to the schema) to the internal node format.</span>
@@ -4160,18 +4284,23 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 </code></pre></div>
 <h2 id="selections-methods">Selections methods<a class="headerlink" href="#selections-methods" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1">// Sets the currently selected objects replacing any current selections.</span>
-<span class="c1">// newSelection - An array of object IDs for nodes and/or comments</span>
+<span class="c1">// newSelections - An array of object IDs for nodes and/or comments</span>
 <span class="c1">// pipelineId - Optional. The ID of the pipeline where the objects exist.</span>
 <span class="c1">// Selected objects can only be in one pipeline. If this parameter is omitted</span>
 <span class="c1">// it is assumed the selections will be for objects in the 'top-level' pipeline</span>
 <span class="c1">// being displayed.</span>
-<span class="nx">setSelections</span><span class="p">(</span><span class="nx">newSelection</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+<span class="nx">setSelections</span><span class="p">(</span><span class="nx">newSelections</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Clears all the current selections from the canvas.</span>
 <span class="nx">clearSelections</span><span class="p">()</span>
 
 <span class="c1">// Selects all the objects on the canvas.</span>
-<span class="nx">selectAll</span><span class="p">()</span>
+<span class="nx">selectAll</span><span class="p">(</span><span class="nx">pipelineId</span><span class="p">)</span>
+
+<span class="c1">// De-selects all the objects in a pipeline.</span>
+<span class="c1">// pipelineId - Optional. The ID of the pipeline of the nodes. Defaults to the</span>
+<span class="c1">// currently displayed pipeline.</span>
+<span class="nx">deselectAll</span><span class="p">(</span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Returns an array of the IDs of the currently selected objects.</span>
 <span class="nx">getSelectedObjectIds</span><span class="p">()</span>
@@ -4181,6 +4310,12 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 
 <span class="c1">// Returns the currently selected Comments.</span>
 <span class="nx">getSelectedComments</span><span class="p">()</span>
+
+<span class="c1">// Returns the currently selected Links.</span>
+<span class="nx">getSelectedLinks</span><span class="p">()</span>
+
+<span class="c1">// Returns the currently selected objects (Nodes, Comments and Links).</span>
+<span class="nx">getSelectedObjects</span><span class="p">()</span>
 
 <span class="c1">// Returns the ID of the pipeline in which the currently selected objects</span>
 <span class="c1">// exist. Only one pipeline may contain selected objects.</span>
@@ -4192,6 +4327,29 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 <span class="c1">// Returns true if the currently selected objects are all linked together.</span>
 <span class="c1">// This is used when deciding to creating a supernode.</span>
 <span class="nx">areSelectedNodesContiguous</span><span class="p">()</span>
+
+<span class="c1">// Returns true if at least one object is selected and all the objects in the</span>
+<span class="c1">// pipeline containing the selections are selected. Links are only included in</span>
+<span class="c1">// the check if the `enableLinkSelection` config parameter is set to</span>
+<span class="c1">// "Detachable".</span>
+<span class="nx">areAllObjectsSelected</span><span class="p">()</span>
+
+<span class="c1">// Returns true if the object identified by the objectId is currently selected.</span>
+<span class="c1">// objectId - The ID of the object</span>
+<span class="c1">// pipelineId - The ID of the pipeline that contains the object</span>
+<span class="nx">isSelected</span><span class="p">(</span><span class="nx">objectId</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+
+<span class="c1">// Selects the object identified by the objId in the pipeline identified by</span>
+<span class="c1">// the pipelineId, changing the current selections according to the range and</span>
+<span class="c1">// augment parameters.</span>
+<span class="c1">// objId - The ID of the object to be selected</span>
+<span class="c1">// range - A boolean to indicate the user has requested a range selection</span>
+<span class="c1">// (shift key pressed) which will select all the nodes connecting the currently</span>
+<span class="c1">// selected nodes to the object.</span>
+<span class="c1">// augment - A boolean to indicate the object should be added to (or toggled</span>
+<span class="c1">// in) the current selections (meta key pressed) rather than replacing them.</span>
+<span class="c1">// pipelineId - The ID of the pipeline that contains the object</span>
+<span class="nx">selectObject</span><span class="p">(</span><span class="nx">objId</span><span class="p">,</span><span class="w"> </span><span class="nx">range</span><span class="p">,</span><span class="w"> </span><span class="nx">augment</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="notification-messages-methods">Notification messages methods<a class="headerlink" href="#notification-messages-methods" title="Permanent link">&para;</a></h2>
 <p>The notification panel is displayed by the user by clicking the notifications icon in the toolbar. Your application can display whatever messages it wants in the notification panel. See the <a href="../03.04.05-notification-messages/">Notification Messages</a> page for the structure of message objects. The contents of the notification panel can be managed using the methods below:
@@ -4231,7 +4389,7 @@ Note: See this page for differences between <a href="../03.04.02-api-object-stru
 <p>In Common Canvas nodes and comments are collectively known as objects. The following methods may be used to manage either collections of comments or nodes or a mixture of both.
 Note:</p>
 <ul>
-<li>See this sections if you are working with <a href="../03.04.06-styling-objects/">styles.</a></li>
+<li>See this sections if you are working with <a href="../03.04.06-styling-with-classes/">classes.</a></li>
 <li>See this section if you are working with <a href="../03.04.01-decorations/">decorations.</a></li>
 <li>See this section for differences between <a href="../03.04.02-api-object-structure/#api-differences-with-schema">the structure of objects in the API and the schema.</a>
 <div class="highlight"><pre><span></span><code><span class="c1">// Moves the objects identified in the data object which must be in the</span>
@@ -4274,6 +4432,8 @@ Note:</p>
 <span class="c1">// newStyles - This is a style specification objects.</span>
 <span class="c1">// temporary - A boolean to indicate if the style is serialized when</span>
 <span class="c1">//             getPipelineFlow() method is called or not.</span>
+<span class="c1">// @Deprecated It is recommended to use a class applied to the node, link or</span>
+<span class="c1">// comment along with associated CSS instead of using styles.</span>
 <span class="nx">setObjectsStyle</span><span class="p">(</span><span class="nx">pipelineObjectIds</span><span class="p">,</span><span class="w"> </span><span class="nx">newStyle</span><span class="p">,</span><span class="w"> </span><span class="nx">temporary</span><span class="p">)</span>
 
 <span class="c1">// Sets the styles of multiple objects at once.</span>
@@ -4286,6 +4446,8 @@ Note:</p>
 <span class="c1">//   ]</span>
 <span class="c1">// temporary - A boolean to indicate if the styles are serialized when</span>
 <span class="c1">//             getPipelineFlow() method is called or not.</span>
+<span class="c1">// @Deprecated It is recommended to use a class applied to the node, link or</span>
+<span class="c1">// comment along with associated CSS instead of using styles.</span>
 <span class="nx">setObjectsMultiStyle</span><span class="p">(</span><span class="nx">pipelineObjStyles</span><span class="p">,</span><span class="w"> </span><span class="nx">temporary</span><span class="p">)</span>
 </code></pre></div></li>
 </ul>
@@ -4311,6 +4473,18 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="c1">// offsetY - the y coordinate of the new node</span>
 <span class="nx">createNode</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
+<span class="c1">// Returns an automatically positioned node, created from the data parameter,</span>
+<span class="c1">// in the pipeline identified by the pipelineId.</span>
+<span class="c1">// The data parameter must contain:</span>
+<span class="c1">// nodeTemplate -  a node template from the palette. The nodeTemplate</span>
+<span class="c1">//                 can be retrieved from the palette using with Canvas</span>
+<span class="c1">//                 Controller methods: getPaletteNode or getPaletteNodeById.</span>
+<span class="c1">// srcNode - Optional. A node to be used for relative positioning.</span>
+<span class="c1">// pipelineId - Optional. The ID of the pipeline of the node. Defaults to the</span>
+<span class="c1">// currently displayed pipeline.</span>
+<span class="c1">// Returns the newly created node.</span>
+<span class="nx">createAutoNode</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">srcNode</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+
 <span class="c1">// Adds a new node into the pipeline specified by the pipelineId.</span>
 <span class="nx">addNode</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
@@ -4327,6 +4501,7 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="c1">//</span>
 <span class="c1">// If pipelineId is omitted the node will be created in the current</span>
 <span class="c1">// "top-level" pipeline.</span>
+<span class="c1">// @Deprecated Use the editActionHandler call directly instead.</span>
 <span class="nx">createNodeCommand</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Deletes the node specified.</span>
@@ -4489,6 +4664,8 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="c1">// temporary - A boolean to indicate if the style is serialized when</span>
 <span class="c1">//             getPipelineFlow() method is called or not.</span>
 <span class="c1">// pipelineId - The ID of the pipeline</span>
+<span class="c1">// @Deprecated It is recommended to use a class applied to the node along</span>
+<span class="c1">// with associated CSS instead of using styles.</span>
 <span class="nx">getNodeStyle</span><span class="p">(</span><span class="nx">nodeId</span><span class="p">,</span><span class="w"> </span><span class="nx">temporary</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="cm">/**</span>
@@ -4540,6 +4717,27 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="c1">// display the contents of the node. The focus function will be called when the</span>
 <span class="c1">// user presses shortcuts to move the focus highlighting to the node's sub-objects.</span>
 <span class="nx">setSubObjectFocusFunction</span><span class="p">(</span><span class="nx">nodeId</span><span class="p">,</span><span class="w"> </span><span class="nx">focusFunction</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+
+<span class="c1">// Sets the connection source for creating a link from an output port.</span>
+<span class="c1">// This is called when the user activates the keyboard shortcut</span>
+<span class="c1">// (Ctrl/Cmd + Shift + L) while focus is on an output port.</span>
+<span class="c1">// nodeId - The ID of the node</span>
+<span class="c1">// portId - The ID of the output port</span>
+<span class="c1">// pipelineId - Optional. The ID of the pipeline of the node. Defaults to the</span>
+<span class="c1">// currently displayed pipeline.</span>
+<span class="nx">setPortConnectFrom</span><span class="p">(</span><span class="nx">nodeId</span><span class="p">,</span><span class="w"> </span><span class="nx">portId</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+
+<span class="c1">// Finds the node and output port that has connectFrom set to true in the</span>
+<span class="c1">// specified pipeline. Returns an object with { node, portId } or null if not</span>
+<span class="c1">// found.</span>
+<span class="c1">// pipelineId - Optional. The ID of the pipeline. Defaults to the currently</span>
+<span class="c1">// displayed pipeline.</span>
+<span class="nx">getConnectFromInfo</span><span class="p">(</span><span class="nx">pipelineId</span><span class="p">)</span>
+
+<span class="c1">// Clears the connectFrom status from any port in the specified pipeline.</span>
+<span class="c1">// pipelineId - Optional. The ID of the pipeline. Defaults to the currently</span>
+<span class="c1">// displayed pipeline.</span>
+<span class="nx">clearConnectFromStatus</span><span class="p">(</span><span class="nx">pipelineId</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="comment-methods">Comment methods<a class="headerlink" href="#comment-methods" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1">// Returns the comments from the pipeline.</span>
@@ -4568,16 +4766,16 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="nx">addComment</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Edits a comment with the data.</span>
-<span class="c1">// data - the comment</span>
+<span class="c1">// properties - comment properties to overwrite the comment</span>
 <span class="c1">// pipelineId - The ID of the pipeline</span>
-<span class="nx">editComment</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+<span class="nx">editComment</span><span class="p">(</span><span class="nx">properties</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Sets the properties in the comment identified by the commentId. The</span>
-<span class="c1">// commentProperties is an object containing one or more properties that will</span>
+<span class="c1">// properties is an object containing one or more properties that will</span>
 <span class="c1">// replace the corresponding properties in the comment. For example: if</span>
-<span class="c1">// commentProperties is { x_pos: 50, y_pos: 70 } the comment</span>
+<span class="c1">// properties is { x_pos: 50, y_pos: 70 } the comment</span>
 <span class="c1">// will be set to that position.</span>
-<span class="nx">setCommentProperties</span><span class="p">(</span><span class="nx">commentId</span><span class="p">,</span><span class="w"> </span><span class="nx">commentProperties</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+<span class="nx">setCommentProperties</span><span class="p">(</span><span class="nx">commentId</span><span class="p">,</span><span class="w"> </span><span class="nx">properties</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="cm">/**</span>
 <span class="cm"> * Sets the class name to newClassName of the comments identified by commentIds</span>
@@ -4616,9 +4814,9 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="nx">getCommentDecorations</span><span class="p">(</span><span class="nx">commentId</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Deletes a comment</span>
-<span class="c1">// comId - The ID of the comment</span>
+<span class="c1">// commentId - The ID of the comment</span>
 <span class="c1">// pipelineId - The ID of the pipeline</span>
-<span class="nx">deleteComment</span><span class="p">(</span><span class="nx">comId</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+<span class="nx">deleteComment</span><span class="p">(</span><span class="nx">commentId</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Gets the class name associated with the comment specified by commentId in the</span>
 <span class="c1">// pipeline specified by pipelineId.</span>
@@ -4629,6 +4827,8 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="c1">// temporary - A boolean to indicate if the style is serialized when</span>
 <span class="c1">//             getPipelineFlow() method is called or not.</span>
 <span class="c1">// pipelineId - The ID of the pipeline</span>
+<span class="c1">// @Deprecated It is recommended to use a class applied to the comment along</span>
+<span class="c1">// with associated CSS instead of using styles.</span>
 <span class="nx">getCommentStyle</span><span class="p">(</span><span class="nx">commentId</span><span class="p">,</span><span class="w"> </span><span class="nx">temporary</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Hides all comments on the canvas.</span>
@@ -4666,11 +4866,11 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="nx">getLinks</span><span class="p">(</span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Sets the properties in the link identified by the linkId. The</span>
-<span class="c1">// linkProperties is an object containing one or more properties that will</span>
+<span class="c1">// properties is an object containing one or more properties that will</span>
 <span class="c1">// replace the corresponding properties in the link. For exam`ple: if</span>
-<span class="c1">// linkProperties is { trgNodeId: "123", trgNodePortId: "789" } the target</span>
+<span class="c1">// properties is { trgNodeId: "123", trgNodePortId: "789" } the target</span>
 <span class="c1">// node ID will be set to "123" and the target port ID set to "789".</span>
-<span class="nx">setLinkProperties</span><span class="p">(</span><span class="nx">linkId</span><span class="p">,</span><span class="w"> </span><span class="nx">linkProperties</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+<span class="nx">setLinkProperties</span><span class="p">(</span><span class="nx">linkId</span><span class="p">,</span><span class="w"> </span><span class="nx">properties</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Sets the link parameters</span>
 <span class="c1">// linkId - The ID of the link</span>
@@ -4701,21 +4901,26 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="nx">getNodeDataLinkFromInfo</span><span class="p">(</span><span class="nx">srcNodeId</span><span class="p">,</span><span class="w"> </span><span class="nx">srcNodePortId</span><span class="p">,</span><span class="w"> </span><span class="nx">trgNodeId</span><span class="p">,</span><span class="w"> </span><span class="nx">trgNodePortId</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Gets a comment to node link</span>
-<span class="c1">// id1 - The ID of the comment</span>
-<span class="c1">// id2 - The ID of the node</span>
+<span class="c1">// commentId - The ID of the comment</span>
+<span class="c1">// nodeId - The ID of the node</span>
 <span class="c1">// pipelineId - The ID of the pipeline</span>
-<span class="nx">getCommentLinkFromInfo</span><span class="p">(</span><span class="nx">id1</span><span class="p">,</span><span class="w"> </span><span class="nx">id2</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+<span class="nx">getCommentLinkFromInfo</span><span class="p">(</span><span class="nx">commentId</span><span class="p">,</span><span class="w"> </span><span class="nx">nodeId</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Gets a node to node association link</span>
-<span class="c1">// id1 - The ID of one of the node</span>
-<span class="c1">// id2 - The ID of one of the node</span>
+<span class="c1">// nodeId1 - The ID of one of the node</span>
+<span class="c1">// nodeId2 - The ID of one of the node</span>
 <span class="c1">// pipelineId - The ID of the pipeline</span>
-<span class="nx">getNodeAssocLinkFromInfo</span><span class="p">(</span><span class="nx">id1</span><span class="p">,</span><span class="w"> </span><span class="nx">id2</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+<span class="nx">getNodeAssocLinkFromInfo</span><span class="p">(</span><span class="nx">nodeId1</span><span class="p">,</span><span class="w"> </span><span class="nx">nodeId2</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Adds links to a pipeline</span>
 <span class="c1">// linkList - An array of links</span>
 <span class="c1">// pipelineId - The ID of the pipeline</span>
 <span class="nx">addLinks</span><span class="p">(</span><span class="nx">linkList</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
+
+<span class="c1">// Sets the current links array for a pipeline to the list passed in.</span>
+<span class="c1">// linkList - An array of links to replace the current array.</span>
+<span class="c1">// pipelineId - The ID of the pipeline</span>
+<span class="nx">setLinks</span><span class="p">(</span><span class="nx">linkList</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Deletes a link</span>
 <span class="c1">// link - the link object to be deleted</span>
@@ -4763,6 +4968,8 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="c1">// newStyle - This is a style specification objects.</span>
 <span class="c1">// temporary - A boolean to indicate if the style is serialized when</span>
 <span class="c1">//             getPipelineFlow() method is called or not.</span>
+<span class="c1">// @Deprecated It is recommended to use a class applied to the link along</span>
+<span class="c1">// with associated CSS instead of using styles.</span>
 <span class="nx">setLinksStyle</span><span class="p">(</span><span class="nx">pipelineLinkIds</span><span class="p">,</span><span class="w"> </span><span class="nx">newStyle</span><span class="p">,</span><span class="w"> </span><span class="nx">temporary</span><span class="p">)</span>
 
 <span class="c1">// Sets the styles of multiple links at once.</span>
@@ -4775,6 +4982,8 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="c1">//   ]</span>
 <span class="c1">// temporary - A boolean to indicate if the styles are serialized when</span>
 <span class="c1">//             getPipelineFlow() method is called or not.</span>
+<span class="c1">// @Deprecated It is recommended to use a class applied to the links along</span>
+<span class="c1">// with associated CSS instead of using styles.</span>
 <span class="nx">setLinksMultiStyle</span><span class="p">(</span><span class="nx">pipelineObjStyles</span><span class="p">,</span><span class="w"> </span><span class="nx">temporary</span><span class="p">)</span>
 </code></pre></div>
 <div class="admonition note">
@@ -4794,6 +5003,8 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="c1">// temporary - A boolean to indicate if the style is serialized when</span>
 <span class="c1">//             getPipelineFlow() method is called or not.</span>
 <span class="c1">// pipelineId - The ID of the pipeline</span>
+<span class="c1">// @Deprecated It is recommended to use a class applied to the link along</span>
+<span class="c1">// with associated CSS instead of using styles.</span>
 <span class="nx">getLinkStyle</span><span class="p">(</span><span class="nx">linkId</span><span class="p">,</span><span class="w"> </span><span class="nx">temporary</span><span class="p">,</span><span class="w"> </span><span class="nx">pipelineId</span><span class="p">)</span>
 
 <span class="c1">// Sets the decorations on a link. The decorations array passed in</span>
@@ -4900,7 +5111,7 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="nx">setRightFlyoutWidth</span><span class="p">(</span><span class="nx">width</span><span class="p">)</span>
 
 <span class="c1">// Sets the minimum width for the right-flyout</span>
-<span class="w"> </span><span class="nx">setRightFlyoutMinWidth</span><span class="p">(</span><span class="nx">width</span><span class="p">)</span>
+<span class="nx">setRightFlyoutMinWidth</span><span class="p">(</span><span class="nx">width</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="top-panel-methods">Top panel methods<a class="headerlink" href="#top-panel-methods" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Returns a boolean to indicate if the top panel is open or not</span>
@@ -4917,7 +5128,7 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 </code></pre></div>
 <h3 id="context-menu-methods">Context menu methods<a class="headerlink" href="#context-menu-methods" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Opens the context menu</span>
-<span class="nx">openContextMenu</span><span class="p">(</span><span class="nx">menuDef</span><span class="p">)</span>
+<span class="nx">openContextMenu</span><span class="p">(</span><span class="nx">menuDef</span><span class="p">,</span><span class="w"> </span><span class="nx">source</span><span class="p">)</span>
 
 <span class="c1">// Closes the context menu</span>
 <span class="nx">closeContextMenu</span><span class="p">()</span>
@@ -4948,7 +5159,33 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="nx">displayPreviousPipeline</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="command-stack-interaction-methods">Command Stack interaction methods<a class="headerlink" href="#command-stack-interaction-methods" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="c1">// Adds the command object to the command stack which will cause the</span>
+<div class="highlight"><pre><span></span><code><span class="c1">// Performs edit actions, based on the cmndData passed in, to the object</span>
+<span class="c1">// model which result in changes to the displayed canvas. Returns true if</span>
+<span class="c1">// the action completes successfully and false if it does not complete,</span>
+<span class="c1">// for example, if the host application cancels the action by returning</span>
+<span class="c1">// false from the beforeEditActionHandler.</span>
+<span class="c1">// cmndData - An object containing an editType field that identifies the action,</span>
+<span class="c1">// along with the other fields required by that action.</span>
+<span class="nx">editActionHandler</span><span class="p">(</span><span class="nx">cmndData</span><span class="p">)</span>
+
+<span class="c1">// Performs the edit action using the cmndData parameter, which contains the</span>
+<span class="c1">// appropriate action parameters, without executing any of the preprocessing</span>
+<span class="c1">// or the beforeEditActionHandler callback. This is useful for applications</span>
+<span class="c1">// that need to do asynchronous activity in their beforeEditActionHandler code.</span>
+<span class="c1">// Those applications should call this method to execute the command, after</span>
+<span class="c1">// their asynchronous activity has ended, instead of the editActionHandler</span>
+<span class="c1">// method otherwise the host app's beforeEditActionHandler callback will be</span>
+<span class="c1">// called a second time.</span>
+<span class="c1">// cmndData - An object containing an editType field that identifies the action,</span>
+<span class="c1">// along with the other fields required by that action.</span>
+<span class="nx">editAction</span><span class="p">(</span><span class="nx">cmndData</span><span class="p">)</span>
+
+<span class="c1">// Returns the command stack object.</span>
+<span class="c1">// It is recommended that the command stack functions in the Canvas</span>
+<span class="c1">// Controller be used for command stack interactions instead.</span>
+<span class="nx">getCommandStack</span><span class="p">()</span>
+
+<span class="c1">// Adds the command object to the command stack which will cause the</span>
 <span class="c1">// do() method of the command to be called.</span>
 <span class="k">do</span><span class="p">(</span><span class="nx">command</span><span class="p">)</span>
 
@@ -5007,7 +5244,7 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="nx">zoomOut</span><span class="p">()</span>
 
 <span class="c1">// Zooms the canvas contents to fit within the viewport</span>
-<span class="nx">zoomToFit</span><span class="p">()</span>
+<span class="nx">zoomToFit</span><span class="p">(</span><span class="nx">animateTime</span><span class="p">)</span>
 
 <span class="c1">// Changes the zoom amounts for the canvas. This method does not alter the</span>
 <span class="c1">// pipelineFlow document. zoomObject is an object with three fields:</span>
@@ -5017,7 +5254,7 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 <span class="c1">//    pixel amount to move. Negative up and positive down.</span>
 <span class="c1">// k: is the scale amount which is a number greater than 0 where 1 is the</span>
 <span class="c1">//    default scale size.</span>
-<span class="nx">zoomTo</span><span class="p">(</span><span class="nx">zoomObject</span><span class="p">)</span>
+<span class="nx">zoomTo</span><span class="p">(</span><span class="nx">zoomObject</span><span class="p">,</span><span class="w"> </span><span class="nx">animateTime</span><span class="p">)</span>
 
 <span class="c1">// Increments the translation of the canvas by the x and y increment</span>
 <span class="c1">// amounts. The optional animateTime parameter can be provided to animate the</span>
@@ -5075,7 +5312,9 @@ methods can omit <code>'unsafe-inline'</code> from <code>style-src</code>.</p>
 
 <span class="c1">// Sets the focus highlighting to parameter passed in which can be</span>
 <span class="c1">// either a canvas object or the string "CanvasFocus".</span>
-<span class="nx">setFocusObject</span><span class="p">(</span><span class="nx">focusObj</span><span class="p">,</span><span class="w"> </span><span class="nx">evt</span><span class="p">)</span>
+<span class="c1">// force - Optional. If true, the focus is set on the object even if the</span>
+<span class="c1">// active element is not inside the canvas. Defaults to false.</span>
+<span class="nx">setFocusObject</span><span class="p">(</span><span class="nx">focusObj</span><span class="p">,</span><span class="w"> </span><span class="nx">evt</span><span class="p">,</span><span class="w"> </span><span class="nx">force</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
 
 <span class="c1">// Returns true of the focus in currently on the flow editor canvas background.</span>
 <span class="nx">isFocusOnCanvas</span><span class="p">()</span>
