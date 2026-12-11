@@ -4,12 +4,12 @@
   "private": true,
   "license": "Apache-2.0",
   "scripts": {
-    "start": "NODE_ENV=development node index.js",
-    "build": "npx stylelint 'src/**/*.scss' 'assets/**/*.scss' && grunt",
+    "start": "cross-env NODE_ENV=development node index.js",
+    "build": "npx stylelint \"src/**/*.scss\" \"assets/**/*.scss\" && grunt",
     "test": "npx cypress open",
-    "bundle-report": "NODE_ENV=production BUNDLE_REPORT=true grunt",
-    "start-prod": "NODE_ENV=production node index.js",
-    "build-prod": "npx stylelint 'src/**/*.scss' 'assets/**/*.scss' && NODE_ENV=production grunt --max-old-space-size=8192"
+    "bundle-report": "cross-env NODE_ENV=production BUNDLE_REPORT=true grunt",
+    "start-prod": "cross-env NODE_ENV=production node index.js",
+    "build-prod": "npx stylelint \"src/**/*.scss\" \"assets/**/*.scss\" && cross-env NODE_ENV=production grunt --max-old-space-size=8192"
   },
   "type": "module",
   "engines": {
@@ -20,6 +20,7 @@
     "@ibm/plex-sans-condensed": "^1.1.0",
     "body-parser": "2.4.0",
     "compression": "1.8.2",
+    "cross-env": "10.1.0",
     "express": "5.2.1",
     "express-session": "1.19.0",
     "html-to-image": "1.11.11",
