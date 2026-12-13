@@ -147,13 +147,15 @@ $notification-panel-button-container-height: 49px;
 			&.error {
 				border-left: $notification-left-border-color-width solid carbon.$support-error;
 			}
-			&.warning {
+			&.warning,
+			&.warning-alt {
 				border-left: $notification-left-border-color-width solid carbon.$support-warning;
 			}
 			&.success {
 				border-left: $notification-left-border-color-width solid carbon.$support-success;
 			}
-			&.info {
+			&.info,
+			&.info-square {
 				border-left: $notification-left-border-color-width solid carbon.$support-info;
 			}
 		}

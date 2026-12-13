@@ -38,6 +38,8 @@ export default [
 					"extensions": [".js", ".jsx", ".json"]
 				}
 			},
+			// uuid v14 only provides an "exports" map, which eslint-import-resolver-node cannot resolve
+			"import/core-modules": ["uuid"],
 			"react": {
 				"version": "detect"
 			}

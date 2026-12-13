@@ -111,7 +111,7 @@ nav:
       - Object Structure: 03.04.02-api-object-structure.md
       - Creating New Canvas Nodes: 03.04.03-creating-new-canvas-nodes.md
       - Notification Messages: 03.04.05-notification-messages.md
-      - Styling Canvas Objects: 03.04.06-styling-objects.md
+      - Styling with classes: 03.04.06-styling-with-classes.md
     - Keyboard Support: 03.05-keyboard-support.md
     - Palette Customization: 03.06.00-palette-customization.md
     - Node Customization: 03.06.01-node-customization.md
@@ -126,8 +126,9 @@ nav:
     - Internal Actions: 03.11-internal-actions.md
     - Node Properties Management: 03.12-node-properties-management.md
     - Accessibility: 03.13-accessibility.md
+    - Context Menu Wrapper: 03.14-context-menu-wrapper.md
     - Deprecated:
-      - Context Menu Wrapper: 03.30.01-context-menu-wrapper.md
+      - Styling Canvas Objects: 03.30.01-styling-objects.md
       - Flow Validation: 03.30.02-flow-validation.md
 
   - Common Properties:

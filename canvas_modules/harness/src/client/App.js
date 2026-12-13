@@ -609,7 +609,7 @@ class App extends React.Component {
 				<span className="harness-empty-text">
 					<FormattedMessage
 						id={"canvas.emptyText"}
-						values={{ br: <br /> }}
+						values={{ br: <br key="br" /> }}
 					/>
 				</span>
 				<button className="harness-empty-link"
