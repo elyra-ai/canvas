@@ -17,7 +17,9 @@
 import React from "react";
 import PropTypes from "prop-types";
 
+import { IntlContext } from "react-intl";
 import Tooltip from "../tooltip/tooltip.jsx";
+import { getAriaLabelString } from "./toolbar-label-utils.js";
 import ToggleNotificationPanel from "./../../assets/images/notification_counter_icon.svg";
 
 import { Button } from "@carbon/react";
@@ -268,7 +270,7 @@ class ToolbarButtonItem extends React.Component {
 			const iconEnabled = actionObj.iconEnabled;
 			const iconDisabled = actionObj.iconDisabled || actionObj.iconEnabled;
 			const customIcon = actionObj.enable ? iconEnabled : iconDisabled;
-			const ariaLabel = actionObj.incLabelWithIcon ? null : actionObj.label;
+			const ariaLabel = actionObj.incLabelWithIcon ? null : getAriaLabelString(actionObj.label, this.context);
 			const id = "toolbar-icon-" + this.props.instanceId + " -" + actionObj.action;
 
 			if (typeof customIcon === "string") {
@@ -341,7 +343,7 @@ class ToolbarButtonItem extends React.Component {
 
 		// Only specify an aria label for the button if a label is not displayed
 		// with the button icon.
-		const ariaLabel = actionObj.incLabelWithIcon ? null : actionObj.label;
+		const ariaLabel = actionObj.incLabelWithIcon ? null : getAriaLabelString(actionObj.label, this.context);
 		const tabIndex = this.props.buttonFocusAction === actionObj.action ? 0 : -1;
 
 		const button = (
@@ -469,6 +471,8 @@ class ToolbarButtonItem extends React.Component {
 		return divContent;
 	}
 }
+
+ToolbarButtonItem.contextType = IntlContext;
 
 ToolbarButtonItem.propTypes = {
 	actionObj: PropTypes.shape({
