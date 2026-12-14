@@ -16,12 +16,14 @@
 
 import React from "react";
 import PropTypes from "prop-types";
+import { IntlContext } from "react-intl";
 
 import KeyboardUtils from "../common-canvas/keyboard-utils.js";
 import withCarbonV12 from "../common-canvas/with-carbon-v12.jsx";
 import ToolbarActionItem from "./toolbar-action-item.jsx";
 import ToolbarOverflowItem from "./toolbar-overflow-item.jsx";
 import ToolbarDividerItem from "./toolbar-divider-item.jsx";
+import { getAriaLabelString } from "./toolbar-label-utils.js";
 
 class Toolbar extends React.Component {
 	constructor(props) {
@@ -701,7 +703,7 @@ class Toolbar extends React.Component {
 		return (
 			<div ref={this.toolbarRef} className={toolbarClass} data-instance-id={this.props.instanceId}
 				tabIndex={tabIndex} onFocus={this.onFocus} onBlur={this.onBlur} onKeyDown={this.onKeyDown}
-				role="toolbar" aria-label={this.props.additionalText?.ariaLabel}
+				role="toolbar" aria-label={getAriaLabelString(this.props.additionalText?.ariaLabel, this.context)}
 			>
 				<div className={leftBarClass} onScroll={this.onScroll}>
 					{leftItems}
@@ -713,6 +715,8 @@ class Toolbar extends React.Component {
 		);
 	}
 }
+
+Toolbar.contextType = IntlContext;
 
 Toolbar.propTypes = {
 	config: PropTypes.shape({
