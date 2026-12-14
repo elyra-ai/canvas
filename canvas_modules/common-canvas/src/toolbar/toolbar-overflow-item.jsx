@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-import React, { useState, useRef, useEffect, useImperativeHandle, forwardRef } from "react";
+import React, { useState, useRef, useEffect, useImperativeHandle, forwardRef, useContext } from "react";
 import PropTypes from "prop-types";
+import { IntlContext } from "react-intl";
 
 import { Button } from "@carbon/react";
 // Carbon icons - direct imports for tree-shaking optimization
@@ -23,6 +24,7 @@ import OverflowMenuVertical from "@carbon/icons-react/lib/OverflowMenuVertical";
 import KeyboardUtils from "../common-canvas/keyboard-utils.js";
 import ToolbarSubMenu from "./toolbar-sub-menu.jsx";
 import Tooltip from "../tooltip/tooltip.jsx";
+import { getAriaLabelString } from "./toolbar-label-utils.js";
 
 const ToolbarOverflowItem = forwardRef(({
 	index,
@@ -42,6 +44,7 @@ const ToolbarOverflowItem = forwardRef(({
 	isVisible
 }, ref) => {
 
+	const intl = useContext(IntlContext);
 	const [showExtendedMenu, setShowExtendedMenu] = useState(false);
 
 	const buttonRef = useRef(null);
@@ -203,7 +206,7 @@ const ToolbarOverflowItem = forwardRef(({
 					onKeyDown={onKeyDown}
 					onFocus={onButtonFocus}
 					onBlur={onButtonBlur}
-					aria-label={label}
+					aria-label={getAriaLabelString(label, intl)}
 					aria-hidden={isAriaHidden}
 					size={size}
 				>
@@ -221,7 +224,7 @@ ToolbarOverflowItem.displayName = "ToolbarOverflowItem";
 ToolbarOverflowItem.propTypes = {
 	index: PropTypes.number.isRequired,
 	action: PropTypes.string,
-	label: PropTypes.string,
+	label: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
 	size: PropTypes.oneOf(["md", "sm", "lg"]),
 	subMenuActions: PropTypes.array,
 	setOverflowIndex: PropTypes.func,
