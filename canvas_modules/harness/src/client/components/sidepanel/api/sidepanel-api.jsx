@@ -830,12 +830,20 @@ export default class SidePanelAPI extends React.Component {
 								labelText={NOTIFICATION_MESSAGE_TYPE.INFO}
 							/>
 							<RadioButton
+								value={NOTIFICATION_MESSAGE_TYPE.INFO_SQUARE}
+								labelText={NOTIFICATION_MESSAGE_TYPE.INFO_SQUARE}
+							/>
+							<RadioButton
 								value={NOTIFICATION_MESSAGE_TYPE.SUCCESS}
 								labelText={NOTIFICATION_MESSAGE_TYPE.SUCCESS}
 							/>
 							<RadioButton
 								value={NOTIFICATION_MESSAGE_TYPE.WARNING}
 								labelText={NOTIFICATION_MESSAGE_TYPE.WARNING}
+							/>
+							<RadioButton
+								value={NOTIFICATION_MESSAGE_TYPE.WARNING_ALT}
+								labelText={NOTIFICATION_MESSAGE_TYPE.WARNING_ALT}
 							/>
 							<RadioButton
 								value={NOTIFICATION_MESSAGE_TYPE.ERROR}

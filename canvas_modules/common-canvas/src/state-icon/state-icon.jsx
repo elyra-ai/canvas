@@ -23,23 +23,31 @@ import WarningFilled from "@carbon/icons-react/lib/WarningFilled";
 import ErrorFilled from "@carbon/icons-react/lib/ErrorFilled";
 import CheckmarkFilled from "@carbon/icons-react/lib/CheckmarkFilled";
 import InformationFilled from "@carbon/icons-react/lib/InformationFilled";
+import InformationSquareFilled from "@carbon/icons-react/lib/InformationSquareFilled";
+import WarningAltFilled from "@carbon/icons-react/lib/WarningAltFilled";
 
 const ERROR = "error";
 const WARNING = "warning";
+const WARNING_ALT = "warning-alt";
 const SUCCESS = "success";
 const INFO = "info";
+const INFO_SQUARE = "info-square";
 
-// Displays an error, warning, success or info state icon.
+// Displays an error, warning, warning-alt, success, info or info-square state icon.
 export default function StateIcon({ type, className, disabled }) {
 	switch (type) {
 	case (ERROR):
 		return <ErrorFilled className={classNames("state-icon-error", className)} disabled={disabled} />;
 	case (WARNING):
 		return <WarningFilled className={classNames("state-icon-warning", className)} disabled={disabled} />;
+	case (WARNING_ALT):
+		return <WarningAltFilled className={classNames("state-icon-warning-alt", className)} disabled={disabled} />;
 	case (SUCCESS):
 		return <CheckmarkFilled className={classNames("state-icon-success", className)} disabled={disabled} />;
 	case (INFO):
 		return <InformationFilled className={classNames("state-icon-info", className)} disabled={disabled} />;
+	case (INFO_SQUARE):
+		return <InformationSquareFilled className={classNames("state-icon-info-square", className)} disabled={disabled} />;
 	default: return null;
 	}
 }
@@ -50,7 +58,7 @@ StateIcon.defaultProps = {
 };
 
 StateIcon.propTypes = {
-	type: PropTypes.oneOf([ERROR, WARNING, SUCCESS, INFO]).isRequired,
+	type: PropTypes.oneOf([ERROR, WARNING, WARNING_ALT, SUCCESS, INFO, INFO_SQUARE]).isRequired,
 	className: PropTypes.string,
 	disabled: PropTypes.bool
 };

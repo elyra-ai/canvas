@@ -204,6 +204,35 @@ describe("notification panel renders correctly", () => {
 		expect(message3.querySelector(".notification-message-string").textContent).to.equal("May 7, 2018");
 	});
 
+	it("notification panel should render the info-square and warning-alt message types", () => {
+		const messages = [
+			{ id: "notification-info-square", title: "Info square", type: "info-square" },
+			{ id: "notification-warning-alt", title: "Warning alt", type: "warning-alt" }
+		];
+
+		canvasController.setNotificationPanelConfig(notificationConfigDefault);
+		canvasController.setNotificationMessages(messages);
+
+		const { container } = renderWithIntl(
+			<Provider store={canvasController.getStore()}>
+				<NotificationPanel
+					closeSubPanel={ () => null }
+					subPanelData={ { canvasController } }
+				/>
+			</Provider>
+		);
+
+		const rendered = container.getElementsByClassName("notifications-button-container");
+		expect(rendered).to.have.length(2);
+		expect(rendered[0].querySelectorAll(".notifications.info-square")).to.have.length(1);
+		expect(rendered[0].querySelectorAll("svg.state-icon-info-square")).to.have.length(1);
+		expect(rendered[1].querySelectorAll(".notifications.warning-alt")).to.have.length(1);
+		expect(rendered[1].querySelectorAll("svg.state-icon-warning-alt")).to.have.length(1);
+
+		// The new types count towards the "info" and "warning" max type.
+		expect(canvasController.getNotificationMessagesMaxType()).to.equal("warning");
+	});
+
 	it("notification panel should have render extra messages if passed in", () => {
 		const notificationConfig = {
 			action: "notification",
