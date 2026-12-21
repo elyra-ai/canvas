@@ -154,6 +154,26 @@ describe("list renders correctly for array[string]", () => {
 		expect(tableUtilsRTL.getTableRows(container)).to.have.length(2);
 	});
 
+	it("`list` control of array[string] inputs should have an accessible label", () => {
+		const { container } = renderWithIntl(
+			<Provider store={controller.getStore()}>
+				<List
+					store={controller.getStore()}
+					control={controlString}
+					controller={controller}
+					propertyId={listStringPopertyId}
+					controlItem={controlItem}
+				/>
+			</Provider>
+		);
+		const inputs = container.querySelectorAll("div[data-id='properties-test-list-string'] .properties-table-cell-control input");
+		expect(inputs).to.have.length(2);
+		inputs.forEach((input) => {
+			expect(input.getAttribute("aria-label")).to.equal("Values");
+			expect(container.querySelector("label[for='" + input.id + "']").textContent).to.equal("Values");
+		});
+	});
+
 	it("should be able to modify value in `list` control textfield", () => {
 		const wrapper = renderWithIntl(
 			<Provider store={controller.getStore()}>
@@ -362,6 +382,25 @@ describe("list renders correctly for array[integer]", () => {
 
 		expect(container.querySelectorAll("button.properties-add-fields-button")).to.have.length(1);
 		expect(tableUtilsRTL.getTableRows(container)).to.have.length(2);
+	});
+
+	it("`list` control of array[integer] inputs should have an accessible label", () => {
+		const { container } = renderWithIntl(
+			<Provider store={controller.getStore()}>
+				<List
+					store={controller.getStore()}
+					control={controlInteger}
+					controller={controller}
+					propertyId={listIntegerPopertyId}
+					controlItem={controlItem}
+				/>
+			</Provider>
+		);
+		const inputs = container.querySelectorAll("div[data-id='properties-test-list-integer'] .properties-table-cell-control input");
+		expect(inputs).to.have.length(2);
+		inputs.forEach((input) => {
+			expect(input.getAttribute("aria-label")).to.equal("Values");
+		});
 	});
 
 	it("should be able to modify value in `list` control numberfield", () => {

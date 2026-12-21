@@ -92,9 +92,10 @@ class ListControl extends AbstractTable {
 				}
 
 				const controlPropType = this.props.controller.getControlPropType(propertyId);
-				const control = {};
 				// Assuming list control has only 2 columns
 				const listHeader = (typeof tableHeaders === "undefined" || tableHeaders.length === 0) ? "" : tableHeaders[0].label;
+				// Label the cell input with the column header so it has an accessible name
+				const control = { label: { text: listHeader } };
 				const cellContent = this.makeCell(control, propertyId, controlPropType, listHeader);
 				columns.push({
 					key: rowIndex + "-0-value",
