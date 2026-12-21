@@ -50,7 +50,9 @@ else
     npm publish --provenance --access public
 fi
 
-cd $WORKING_DIR/canvas_modules/create-elyra-canvas-app
-npm version $release
-echo "Publishing create-elyra-canvas-app $release to npm with provenance"
-npm publish --provenance --access public
+# TODO - Reinstate this code when decision is made on how and where to publish this module.
+# Note we should decide whether this should be in the @elyra domain or in the general domain.
+# cd $WORKING_DIR/canvas_modules/create-elyra-canvas-app
+# npm version $release
+# echo "Publishing create-elyra-canvas-app $release to npm with provenance"
+# npm publish --provenance --access public
